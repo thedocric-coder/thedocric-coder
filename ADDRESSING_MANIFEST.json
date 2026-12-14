@@ -1,0 +1,100 @@
+{
+  "projectName": "BluetoothAutomationHub",
+  "packageName": "com.platform.generated",
+  "generatedAtEpochMs": 1797255220821,
+  "totalModules": 4,
+  "totalFiles": 10,
+  "zeroBackendPolicy": true,
+  "treeAndPrompts": [
+    {
+      "index": 1,
+      "module": "Core Build Gradle",
+      "fileName": "settings.gradle.kts",
+      "targetPath": "settings.gradle.kts",
+      "status": "SAVED",
+      "byteSize": 340,
+      "prompt": "Create root settings.gradle.kts for BluetoothAutomationHub including repositories and module inclusions."
+    },
+    {
+      "index": 2,
+      "module": "Core Build Gradle",
+      "fileName": "build.gradle.kts",
+      "targetPath": "build.gradle.kts",
+      "status": "SAVED",
+      "byteSize": 456,
+      "prompt": "Create root build.gradle.kts defining plugins, Kotlin version, and common configurations."
+    },
+    {
+      "index": 3,
+      "module": "Local Storage & Domain",
+      "fileName": "AutomationEntity.kt",
+      "targetPath": "app\/src\/main\/java\/com\/platform\/generated\/data\/AutomationEntity.kt",
+      "status": "SAVED",
+      "byteSize": 371,
+      "prompt": "Create Room entity for storing Bluetooth device history and automation rules."
+    },
+    {
+      "index": 4,
+      "module": "Local Storage & Domain",
+      "fileName": "AppDatabase.kt",
+      "targetPath": "app\/src\/main\/java\/com\/platform\/generated\/data\/AppDatabase.kt",
+      "status": "SAVED",
+      "byteSize": 735,
+      "prompt": "Create Room database abstract class with DAO access methods."
+    },
+    {
+      "index": 5,
+      "module": "Bluetooth Engine & Service",
+      "fileName": "BluetoothManager.kt",
+      "targetPath": "app\/src\/main\/java\/com\/platform\/generated\/bluetooth\/BluetoothManager.kt",
+      "status": "SAVED",
+      "byteSize": 5617,
+      "prompt": "Create Bluetooth LE manager handling device discovery, connection, and signal detection."
+    },
+    {
+      "index": 6,
+      "module": "Bluetooth Engine & Service",
+      "fileName": "BluetoothScanWorker.kt",
+      "targetPath": "app\/src\/main\/java\/com\/platform\/generated\/bluetooth\/BluetoothScanWorker.kt",
+      "status": "SAVED",
+      "byteSize": 811,
+      "prompt": "Create WorkManager background worker for continuous and secure peripheral scanning."
+    },
+    {
+      "index": 7,
+      "module": "UI Dashboards & Navigation",
+      "fileName": "AndroidManifest.xml",
+      "targetPath": "app\/src\/main\/AndroidManifest.xml",
+      "status": "SAVED",
+      "byteSize": 1733,
+      "prompt": "Create AndroidManifest.xml declaring permissions for Bluetooth and Internet, and registering MainActivity and WorkManager."
+    },
+    {
+      "index": 8,
+      "module": "UI Dashboards & Navigation",
+      "fileName": "strings.xml",
+      "targetPath": "app\/src\/main\/res\/values\/strings.xml",
+      "status": "PENDING",
+      "byteSize": 0,
+      "prompt": "Create strings.xml containing app name and UI labels."
+    },
+    {
+      "index": 9,
+      "module": "UI Dashboards & Navigation",
+      "fileName": "MainActivity.kt",
+      "targetPath": "app\/src\/main\/java\/com\/platform\/generated\/ui\/MainActivity.kt",
+      "status": "PENDING",
+      "byteSize": 0,
+      "prompt": "Create MainActivity initializing Compose UI and Bluetooth permissions handling."
+    },
+    {
+      "index": 10,
+      "module": "UI Dashboards & Navigation",
+      "fileName": "DashboardScreen.kt",
+      "targetPath": "app\/src\/main\/java\/com\/platform\/generated\/ui\/DashboardScreen.kt",
+      "status": "PENDING",
+      "byteSize": 0,
+      "prompt": "Create Jetpack Compose Dashboard screen for managing connected devices and visualizing alerts."
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+<resources>
+    <string name="app_name">Bluetooth Automation Hub</string>
+    <string name="dashboard_title">Dashboard de Automações</string>
+    <string name="scan_button">Escanear Dispositivos</string>
+    <string name="add_automation">Nova Automação</string>
+    <string name="empty_automations">Nenhuma automação cadastrada.</string>
+    <string name="device_name_hint">Nome do Dispositivo Bluetooth</string>
+    <string name="device_mac_hint">Endereço MAC (ex: 00:11:22:33:44:55)</string>
+    <string name="command_hint">Comando a ser enviado</string>
+    <string name="rssi_threshold_hint">Limite RSSI (ex: -70)</string>
+    <string name="save">Salvar</string>
+    <string name="cancel">Cancelar</string>
+    <string name="bluetooth_disabled">Bluetooth desativado. Por favor, ative-o.</string>
+    <string name="permission_required">Permissões de Bluetooth e Localização são necessárias.</string>
+</resources>

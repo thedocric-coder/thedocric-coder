@@ -1,0 +1,35 @@
+=== NEXUSFORGE :: ARQUIVO DE ENDEREÇAMENTO E PROMPTS ===
+Plataforma: BluetoothAutomationHub
+Pacote Android: com.platform.generated
+Diretório Base: /storage/emulated/0/Android/data/com.aistudio.nexusforge.xkpqzr/files/Documents/NexusForge/bluetoothautomationhub
+
+1. [Core Build Gradle] -> settings.gradle.kts (340 bytes)
+   Prompt: Create root settings.gradle.kts for BluetoothAutomationHub including repositories and module inclusions.
+
+2. [Core Build Gradle] -> build.gradle.kts (456 bytes)
+   Prompt: Create root build.gradle.kts defining plugins, Kotlin version, and common configurations.
+
+3. [Local Storage & Domain] -> app/src/main/java/com/platform/generated/data/AutomationEntity.kt (371 bytes)
+   Prompt: Create Room entity for storing Bluetooth device history and automation rules.
+
+4. [Local Storage & Domain] -> app/src/main/java/com/platform/generated/data/AppDatabase.kt (735 bytes)
+   Prompt: Create Room database abstract class with DAO access methods.
+
+5. [Bluetooth Engine & Service] -> app/src/main/java/com/platform/generated/bluetooth/BluetoothManager.kt (5617 bytes)
+   Prompt: Create Bluetooth LE manager handling device discovery, connection, and signal detection.
+
+6. [Bluetooth Engine & Service] -> app/src/main/java/com/platform/generated/bluetooth/BluetoothScanWorker.kt (811 bytes)
+   Prompt: Create WorkManager background worker for continuous and secure peripheral scanning.
+
+7. [UI Dashboards & Navigation] -> app/src/main/AndroidManifest.xml (1733 bytes)
+   Prompt: Create AndroidManifest.xml declaring permissions for Bluetooth and Internet, and registering MainActivity and WorkManager.
+
+8. [UI Dashboards & Navigation] -> app/src/main/res/values/strings.xml (0 bytes)
+   Prompt: Create strings.xml containing app name and UI labels.
+
+9. [UI Dashboards & Navigation] -> app/src/main/java/com/platform/generated/ui/MainActivity.kt (0 bytes)
+   Prompt: Create MainActivity initializing Compose UI and Bluetooth permissions handling.
+
+10. [UI Dashboards & Navigation] -> app/src/main/java/com/platform/generated/ui/DashboardScreen.kt (0 bytes)
+   Prompt: Create Jetpack Compose Dashboard screen for managing connected devices and visualizing alerts.
+
