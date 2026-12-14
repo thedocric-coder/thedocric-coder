@@ -1,100 +1,109 @@
 {
-  "projectName": "NexusWhatsAppAgent",
-  "packageName": "com.platform.app425",
-  "generatedAtEpochMs": 1797274089547,
+  "projectName": "MedSyncPro",
+  "packageName": "com.platform.app973",
+  "generatedAtEpochMs": 1797274238830,
   "totalModules": 4,
-  "totalFiles": 10,
+  "totalFiles": 11,
   "zeroBackendPolicy": true,
   "treeAndPrompts": [
     {
       "index": 1,
-      "module": "Core & Build Gradle",
+      "module": "Core Build & Gradle",
       "fileName": "settings.gradle.kts",
       "targetPath": "settings.gradle.kts",
       "status": "SAVED",
-      "byteSize": 541,
-      "prompt": "Create the root settings.gradle.kts including repositories and module inclusions."
+      "byteSize": 328,
+      "prompt": "Create the root settings.gradle.kts file for MedSyncPro including module inclusions."
     },
     {
       "index": 2,
-      "module": "Core & Build Gradle",
+      "module": "Core Build & Gradle",
       "fileName": "build.gradle.kts",
       "targetPath": "build.gradle.kts",
       "status": "SAVED",
-      "byteSize": 215,
-      "prompt": "Create the root build.gradle.kts defining buildscript and dependencies plugins."
+      "byteSize": 224,
+      "prompt": "Create root build.gradle.kts with necessary plugins and buildscript settings."
     },
     {
       "index": 3,
-      "module": "Core & Build Gradle",
+      "module": "Core Build & Gradle",
       "fileName": "AndroidManifest.xml",
       "targetPath": "app\/src\/main\/AndroidManifest.xml",
       "status": "SAVED",
-      "byteSize": 1115,
-      "prompt": "Create app\/src\/main\/AndroidManifest.xml with INTERNET permissions and application declaration."
+      "byteSize": 1480,
+      "prompt": "Create AndroidManifest.xml for package com.platform.app973 with internet and storage permissions."
     },
     {
       "index": 4,
-      "module": "Core & Build Gradle",
-      "fileName": "strings.xml",
-      "targetPath": "app\/src\/main\/res\/values\/strings.xml",
+      "module": "Local Storage & Data Domain",
+      "fileName": "PatientEntity.kt",
+      "targetPath": "app\/src\/main\/java\/com\/platform\/app973\/data\/PatientEntity.kt",
       "status": "SAVED",
-      "byteSize": 1193,
-      "prompt": "Create strings.xml containing standard application strings."
+      "byteSize": 475,
+      "prompt": "Create Room Entity representing patients, financial records, and conversation history."
     },
     {
       "index": 5,
-      "module": "Local Storage & Domain",
-      "fileName": "MessageEntity.kt",
-      "targetPath": "app\/src\/main\/java\/com\/platform\/app425\/data\/MessageEntity.kt",
+      "module": "Local Storage & Data Domain",
+      "fileName": "MedSyncDatabase.kt",
+      "targetPath": "app\/src\/main\/java\/com\/platform\/app973\/data\/MedSyncDatabase.kt",
       "status": "SAVED",
-      "byteSize": 454,
-      "prompt": "Create Room entity for messages and conversations."
+      "byteSize": 921,
+      "prompt": "Create Room Database abstract class for local encryption and offline access."
     },
     {
       "index": 6,
-      "module": "Local Storage & Domain",
-      "fileName": "AppDatabase.kt",
-      "targetPath": "app\/src\/main\/java\/com\/platform\/app425\/data\/AppDatabase.kt",
+      "module": "Local Storage & Data Domain",
+      "fileName": "CoreAiEngine.kt",
+      "targetPath": "app\/src\/main\/java\/com\/platform\/app973\/core\/CoreAiEngine.kt",
       "status": "SAVED",
-      "byteSize": 837,
-      "prompt": "Create Room Database abstract class for local storage."
+      "byteSize": 3088,
+      "prompt": "Create CoreAiEngine for message triage, temperature analysis, and scheduling automations."
     },
     {
       "index": 7,
       "module": "UI Dashboards Compose",
-      "fileName": "ChatDashboardScreen.kt",
-      "targetPath": "app\/src\/main\/java\/com\/platform\/app425\/ui\/ChatDashboardScreen.kt",
+      "fileName": "OmnichannelScreen.kt",
+      "targetPath": "app\/src\/main\/java\/com\/platform\/app973\/ui\/OmnichannelScreen.kt",
       "status": "SAVED",
-      "byteSize": 10282,
-      "prompt": "Create Jetpack Compose screen for WhatsApp-like messaging and conversation lists."
+      "byteSize": 15004,
+      "prompt": "Create Jetpack Compose screen for WhatsApp Multi-Account omnichannel CRM and AI suggestions."
     },
     {
       "index": 8,
       "module": "UI Dashboards Compose",
-      "fileName": "VideoConsultationScreen.kt",
-      "targetPath": "app\/src\/main\/java\/com\/platform\/app425\/ui\/VideoConsultationScreen.kt",
+      "fileName": "FinancialScreen.kt",
+      "targetPath": "app\/src\/main\/java\/com\/platform\/app973\/ui\/FinancialScreen.kt",
       "status": "SAVED",
-      "byteSize": 9316,
-      "prompt": "Create Jetpack Compose screen for WebRTC video consultations."
+      "byteSize": 6953,
+      "prompt": "Create Jetpack Compose screen for PJ cash flow, TISS guide calculations, and team payouts."
     },
     {
       "index": 9,
       "module": "UI Dashboards Compose",
-      "fileName": "SurgeryFinancialScreen.kt",
-      "targetPath": "app\/src\/main\/java\/com\/platform\/app425\/ui\/SurgeryFinancialScreen.kt",
+      "fileName": "TeleconsultScreen.kt",
+      "targetPath": "app\/src\/main\/java\/com\/platform\/app973\/ui\/TeleconsultScreen.kt",
       "status": "SAVED",
-      "byteSize": 9788,
-      "prompt": "Create Jetpack Compose dashboard for surgery costs and financial control."
+      "byteSize": 17227,
+      "prompt": "Create Jetpack Compose screen for online teleconsultation, waiting room timer, and Memed prescription integration."
     },
     {
       "index": 10,
       "module": "App Entry & Navigation",
+      "fileName": "MedSyncApp.kt",
+      "targetPath": "app\/src\/main\/java\/com\/platform\/app973\/MedSyncApp.kt",
+      "status": "WRITING",
+      "byteSize": 0,
+      "prompt": "Create Application class for global DI and initialization."
+    },
+    {
+      "index": 11,
+      "module": "App Entry & Navigation",
       "fileName": "MainActivity.kt",
-      "targetPath": "app\/src\/main\/java\/com\/platform\/app425\/MainActivity.kt",
-      "status": "SAVED",
-      "byteSize": 3765,
-      "prompt": "Create MainActivity hosting Jetpack Navigation and starting the app."
+      "targetPath": "app\/src\/main\/java\/com\/platform\/app973\/MainActivity.kt",
+      "status": "PENDING",
+      "byteSize": 0,
+      "prompt": "Create MainActivity hosting the NavHost for Omnichannel, Financial, and Teleconsult dashboards."
     }
   ]
 }

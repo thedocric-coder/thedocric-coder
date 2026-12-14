@@ -1,35 +1,38 @@
 === NEXUSFORGE :: ARQUIVO DE ENDEREÇAMENTO E PROMPTS ===
-Plataforma: NexusWhatsAppAgent
-Pacote Android: com.platform.app425
-Diretório Base: /storage/emulated/0/Android/data/com.aistudio.nexusforge.xkpqzr/files/Documents/NexusForge/nexuswhatsappagent
+Plataforma: MedSyncPro
+Pacote Android: com.platform.app973
+Diretório Base: /storage/emulated/0/Android/data/com.aistudio.nexusforge.xkpqzr/files/Documents/NexusForge/medsyncpro
 
-1. [Core & Build Gradle] -> settings.gradle.kts (541 bytes)
-   Prompt: Create the root settings.gradle.kts including repositories and module inclusions.
+1. [Core Build & Gradle] -> settings.gradle.kts (328 bytes)
+   Prompt: Create the root settings.gradle.kts file for MedSyncPro including module inclusions.
 
-2. [Core & Build Gradle] -> build.gradle.kts (215 bytes)
-   Prompt: Create the root build.gradle.kts defining buildscript and dependencies plugins.
+2. [Core Build & Gradle] -> build.gradle.kts (224 bytes)
+   Prompt: Create root build.gradle.kts with necessary plugins and buildscript settings.
 
-3. [Core & Build Gradle] -> app/src/main/AndroidManifest.xml (1115 bytes)
-   Prompt: Create app/src/main/AndroidManifest.xml with INTERNET permissions and application declaration.
+3. [Core Build & Gradle] -> app/src/main/AndroidManifest.xml (1480 bytes)
+   Prompt: Create AndroidManifest.xml for package com.platform.app973 with internet and storage permissions.
 
-4. [Core & Build Gradle] -> app/src/main/res/values/strings.xml (1193 bytes)
-   Prompt: Create strings.xml containing standard application strings.
+4. [Local Storage & Data Domain] -> app/src/main/java/com/platform/app973/data/PatientEntity.kt (475 bytes)
+   Prompt: Create Room Entity representing patients, financial records, and conversation history.
 
-5. [Local Storage & Domain] -> app/src/main/java/com/platform/app425/data/MessageEntity.kt (454 bytes)
-   Prompt: Create Room entity for messages and conversations.
+5. [Local Storage & Data Domain] -> app/src/main/java/com/platform/app973/data/MedSyncDatabase.kt (921 bytes)
+   Prompt: Create Room Database abstract class for local encryption and offline access.
 
-6. [Local Storage & Domain] -> app/src/main/java/com/platform/app425/data/AppDatabase.kt (837 bytes)
-   Prompt: Create Room Database abstract class for local storage.
+6. [Local Storage & Data Domain] -> app/src/main/java/com/platform/app973/core/CoreAiEngine.kt (3088 bytes)
+   Prompt: Create CoreAiEngine for message triage, temperature analysis, and scheduling automations.
 
-7. [UI Dashboards Compose] -> app/src/main/java/com/platform/app425/ui/ChatDashboardScreen.kt (10282 bytes)
-   Prompt: Create Jetpack Compose screen for WhatsApp-like messaging and conversation lists.
+7. [UI Dashboards Compose] -> app/src/main/java/com/platform/app973/ui/OmnichannelScreen.kt (15004 bytes)
+   Prompt: Create Jetpack Compose screen for WhatsApp Multi-Account omnichannel CRM and AI suggestions.
 
-8. [UI Dashboards Compose] -> app/src/main/java/com/platform/app425/ui/VideoConsultationScreen.kt (9316 bytes)
-   Prompt: Create Jetpack Compose screen for WebRTC video consultations.
+8. [UI Dashboards Compose] -> app/src/main/java/com/platform/app973/ui/FinancialScreen.kt (6953 bytes)
+   Prompt: Create Jetpack Compose screen for PJ cash flow, TISS guide calculations, and team payouts.
 
-9. [UI Dashboards Compose] -> app/src/main/java/com/platform/app425/ui/SurgeryFinancialScreen.kt (9788 bytes)
-   Prompt: Create Jetpack Compose dashboard for surgery costs and financial control.
+9. [UI Dashboards Compose] -> app/src/main/java/com/platform/app973/ui/TeleconsultScreen.kt (17227 bytes)
+   Prompt: Create Jetpack Compose screen for online teleconsultation, waiting room timer, and Memed prescription integration.
 
-10. [App Entry & Navigation] -> app/src/main/java/com/platform/app425/MainActivity.kt (3765 bytes)
-   Prompt: Create MainActivity hosting Jetpack Navigation and starting the app.
+10. [App Entry & Navigation] -> app/src/main/java/com/platform/app973/MedSyncApp.kt (0 bytes)
+   Prompt: Create Application class for global DI and initialization.
+
+11. [App Entry & Navigation] -> app/src/main/java/com/platform/app973/MainActivity.kt (0 bytes)
+   Prompt: Create MainActivity hosting the NavHost for Omnichannel, Financial, and Teleconsult dashboards.
 
