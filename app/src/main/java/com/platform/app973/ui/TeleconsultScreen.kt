@@ -2,7 +2,6 @@ package com.platform.app973.ui
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -21,197 +20,140 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.delay
 
-data class ConsultationSession(
-    val id: String,
-    val patientName: String,
+data class TeleconsultPatient(
+    val id: Int,
+    val name: String,
     val appointmentTime: String,
-    val waitingSeconds: Int,
-    val status: String // "WAITING", "IN_PROGRESS", "COMPLETED"
+    val condition: String,
+    val waitTimeSeconds: Int
 )
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun TeleconsultScreen() {
-    var activeTab by remember { mutableStateOf(0) }
-    var selectedSession by remember { mutableStateOf<ConsultationSession?>(null) }
-    var showMemedModal by remember { mutableStateOf(false) }
-
-    val waitingQueue = remember {
+    var selectedTab by remember { mutableStateOf(0) }
+    var currentCallPatient by remember { mutableStateOf<TeleconsultPatient?>(null) }
+    
+    val waitingList = remember {
         mutableStateListOf(
-            ConsultationSession("1", "Ana Clara Souza", "14:00", 180, "WAITING"),
-            ConsultationSession("2", "Carlos Eduardo Mendes", "14:30", 45, "WAITING"),
-            ConsultationSession("3", "Mariana Lima", "15:00", 600, "COMPLETED")
+            TeleconsultPatient(1, "Ana Silva", "14:00", "Retorno - Hipertensão", 420),
+            TeleconsultPatient(2, "Carlos Souza", "14:30", "Primeira Consulta", 180),
+            TeleconsultPatient(3, "Mariana Lima", "15:00", "Resultados de Exames", 60)
         )
+    }
+
+    // Timer loop for waiting room
+    LaunchedEffect(Unit) {
+        while (true) {
+            delay(1000)
+            for (i in waitingList.indices) {
+                val p = waitingList[i]
+                waitingList[i] = p.copy(waitTimeSeconds = p.waitTimeSeconds + 1)
+            }
+        }
     }
 
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Teleconsulta & Memed", fontWeight = FontWeight.Bold) },
+                title = { Text("Hub de Teleconsulta & Memed", fontWeight = FontWeight.Bold) },
                 colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = MaterialTheme.colorScheme.primaryContainer,
                     titleContentColor = MaterialTheme.colorScheme.onPrimaryContainer
                 ),
                 actions = {
-                    IconButton(onClick = { showMemedModal = true }) {
-                        Icon(Icons.Default.EditNote, contentDescription = "Memed Integration")
+                    IconButton(onClick = { }) {
+                        Icon(Icons.Default.Videocam, contentDescription = "Video Config")
                     }
                 }
             )
         }
-    ) { innerPadding ->
+    ) { paddingValues ->
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(innerPadding)
+                .padding(paddingValues)
                 .background(MaterialTheme.colorScheme.background)
         ) {
-            TabRow(selectedTabIndex = activeTab) {
+            TabRow(selectedTabIndex = selectedTab) {
                 Tab(
-                    selected = activeTab == 0,
-                    onClick = { activeTab = 0 },
-                    text = { Text("Sala de Espera") }
+                    selected = selectedTab == 0,
+                    onClick = { selectedTab = 0 },
+                    text = { Text("Sala de Espera") },
+                    icon = { Icon(Icons.Default.Schedule, contentDescription = null) }
                 )
                 Tab(
-                    selected = activeTab == 1,
-                    onClick = { activeTab = 1 },
-                    text = { Text("Consulta Ativa") }
+                    selected = selectedTab == 1,
+                    onClick = { selectedTab = 1 },
+                    text = { Text("Receituário Memed") },
+                    icon = { Icon(Icons.Default.Description, contentDescription = null) }
                 )
             }
 
-            when (activeTab) {
-                0 -> WaitingRoomTab(
-                    queue = waitingQueue,
-                    onStartConsultation = { session ->
-                        selectedSession = session.copy(status = "IN_PROGRESS")
-                        activeTab = 1
+            when (selectedTab) {
+                0 -> WaitingRoomContent(
+                    waitingList = waitingList,
+                    onStartCall = { patient ->
+                        currentCallPatient = patient
                     }
                 )
-                1 -> ActiveConsultationTab(
-                    session = selectedSession,
-                    onOpenMemed = { showMemedModal = true },
-                    onFinishConsultation = {
-                        selectedSession = null
-                        activeTab = 0
-                    }
-                )
+                1 -> MemedPrescriptionContent()
             }
         }
 
-        if (showMemedModal) {
-            MemedPrescriptionDialog(onDismiss = { showMemedModal = false })
+        // Active Call / Video Simulation Dialog
+        currentCallPatient?.let { patient ->
+            ActiveTeleconsultDialog(
+                patient = patient,
+                onDismiss = { currentCallPatient = null }
+            )
         }
     }
 }
 
 @Composable
-fun WaitingRoomTab(
-    queue: List<ConsultationSession>,
-    onStartConsultation: (ConsultationSession) -> Unit
+fun WaitingRoomContent(
+    waitingList: List<TeleconsultPatient>,
+    onStartCall: (TeleconsultPatient) -> Unit
 ) {
-    var currentTime by remember { mutableStateOf(0) }
-
-    LaunchedEffect(Unit) {
-        while (true) {
-            delay(1000L)
-            currentTime++
-        }
-    }
-
-    LazyColumn(
+    Column(
         modifier = Modifier
             .fillMaxSize()
-            .padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp)
+            .padding(16.dp)
     ) {
-        item {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
             Text(
-                text = "Fila de Atendimento Digital",
+                text = "Pacientes na Fila (${waitingList.size})",
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold
             )
-            Spacer(modifier = Modifier.height(4.dp))
-            Text(
-                text = "Gerencie o tempo de espera dos pacientes conectados.",
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-            Spacer(modifier = Modifier.height(8.dp))
+            Badge {
+                Text("AO VIVO")
+            }
         }
 
-        items(queue) { session ->
-            Card(
-                modifier = Modifier.fillMaxWidth(),
-                colors = CardDefaults.cardColors(
-                    containerColor = if (session.status == "WAITING")
-                        MaterialTheme.colorScheme.surfaceVariant
-                    else
-                        MaterialTheme.colorScheme.surface
-                )
+        Spacer(modifier = Modifier.height(12.dp))
+
+        if (waitingList.isEmpty()) {
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .weight(1f),
+                contentAlignment = Alignment.Center
             ) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .padding(16.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text(
-                            text = session.patientName,
-                            style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.Bold
-                        )
-                        Spacer(modifier = Modifier.height(4.dp))
-                        Text(
-                            text = "Agendado: ${session.appointmentTime}",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                        Spacer(modifier = Modifier.height(8.dp))
-                        
-                        // Timer logic
-                        val totalSeconds = session.waitingSeconds + currentTime
-                        val minutes = totalSeconds / 60
-                        val seconds = totalSeconds % 60
-                        val timerFormatted = String.format("%02d:%02d", minutes, seconds)
-
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Icon(
-                                Icons.Default.Timer,
-                                contentDescription = null,
-                                modifier = Modifier.size(16.dp),
-                                tint = MaterialTheme.colorScheme.primary
-                            )
-                            Spacer(modifier = Modifier.width(4.dp))
-                            Text(
-                                text = "Espera: $timerFormatted",
-                                style = MaterialTheme.typography.bodyMedium,
-                                fontWeight = FontWeight.SemiBold,
-                                color = MaterialTheme.colorScheme.primary
-                            )
-                        }
-                    }
-
-                    if (session.status == "WAITING") {
-                        Button(
-                            onClick = { onStartConsultation(session) },
-                            colors = ButtonDefaults.buttonColors(
-                                containerColor = MaterialTheme.colorScheme.primary
-                            )
-                        ) {
-                            Icon(Icons.Default.Videocam, contentDescription = null, modifier = Modifier.size(18.dp))
-                            Spacer(modifier = Modifier.width(4.dp))
-                            Text("Iniciar")
-                        }
-                    } else {
-                        Badge(
-                            containerColor = MaterialTheme.colorScheme.tertiaryContainer,
-                            contentColor = MaterialTheme.colorScheme.onTertiaryContainer
-                        ) {
-                            Text("Concluído", modifier = Modifier.padding(6.dp))
-                        }
-                    }
+                Text("Nenhum paciente aguardando no momento.", color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+        } else {
+            LazyColumn(
+                modifier = Modifier.weight(1f),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                items(waitingList) { patient ->
+                    WaitingPatientCard(patient = patient, onStartCall = { onStartCall(patient) })
                 }
             }
         }
@@ -219,236 +161,267 @@ fun WaitingRoomTab(
 }
 
 @Composable
-fun ActiveConsultationTab(
-    session: ConsultationSession?,
-    onOpenMemed: () -> Unit,
-    onFinishConsultation: () -> Unit
+fun WaitingPatientCard(
+    patient: TeleconsultPatient,
+    onStartCall: () -> Unit
 ) {
-    if (session == null) {
-        Box(
-            modifier = Modifier.fillMaxSize(),
-            contentAlignment = Alignment.Center
+    val minutes = patient.waitTimeSeconds / 60
+    val seconds = patient.waitTimeSeconds % 60
+    val timeFormatted = String.format("%02d:%02d", minutes, seconds)
+
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(12.dp),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(16.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween
         ) {
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Icon(
-                    Icons.Default.VideoCall,
-                    contentDescription = null,
-                    modifier = Modifier.size(64.dp),
-                    tint = MaterialTheme.colorScheme.outline
-                )
-                Spacer(modifier = Modifier.height(16.dp))
-                Text(
-                    text = "Nenhuma teleconsulta ativa no momento.",
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = MaterialTheme.colorScheme.outline
-                )
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Box(
+                    modifier = Modifier
+                        .size(48.dp)
+                        .clip(CircleShape)
+                        .background(MaterialTheme.colorScheme.primary),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        text = patient.name.take(1),
+                        color = MaterialTheme.colorScheme.onPrimary,
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 20.sp
+                    )
+                }
+
+                Spacer(modifier = Modifier.width(16.dp))
+
+                Column {
+                    Text(text = patient.name, fontWeight = FontWeight.Bold, fontSize = 16.sp)
+                    Text(text = patient.condition, fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Spacer(modifier = Modifier.height(4.dp))
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Icon(Icons.Default.Timer, contentDescription = null, modifier = Modifier.size(14.dp), tint = MaterialTheme.colorScheme.error)
+                        Spacer(modifier = Modifier.width(4.dp))
+                        Text(text = "Espera: $timeFormatted", fontSize = 12.sp, color = MaterialTheme.colorScheme.error, fontWeight = FontWeight.SemiBold)
+                    }
+                }
+            }
+
+            Button(
+                onClick = onStartCall,
+                colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary)
+            ) {
+                Icon(Icons.Default.Call, contentDescription = null, modifier = Modifier.size(16.dp))
+                Spacer(modifier = Modifier.width(4.dp))
+                Text("Atender")
             }
         }
-        return
     }
+}
+
+@Composable
+fun MemedPrescriptionContent() {
+    var medicationQuery by remember { mutableStateOf("") }
+    var selectedMedicines = remember { mutableStateListOf("Dipirona Sódica 500mg - 1 cp 6/6h SOS", "Paracetamol 750mg - 1 cp 8/8h") }
 
     Column(
         modifier = Modifier
             .fillMaxSize()
             .padding(16.dp)
     ) {
-        // Video Stream Simulation Container
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .weight(1f)
-                .clip(RoundedCornerShape(16.dp))
-                .background(Color.Black),
-            contentAlignment = Alignment.Center
+        Card(
+            modifier = Modifier.fillMaxWidth(),
+            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer)
         ) {
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Box(
-                    modifier = Modifier
-                        .size(80.dp)
-                        .clip(CircleShape)
-                        .background(MaterialTheme.colorScheme.primary),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Icon(
-                        Icons.Default.Person,
-                        contentDescription = null,
-                        modifier = Modifier.size(48.dp),
-                        tint = Color.White
+            Column(modifier = Modifier.padding(16.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Icon(Icons.Default.LocalPharmacy, contentDescription = null, tint = MaterialTheme.colorScheme.onSecondaryContainer)
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Text(
+                        text = "Integração Oficial Memed",
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onSecondaryContainer
                     )
                 }
-                Spacer(modifier = Modifier.height(12.dp))
+                Spacer(modifier = Modifier.height(4.dp))
                 Text(
-                    text = session.patientName,
-                    color = Color.White,
-                    fontSize = 18.sp,
-                    fontWeight = FontWeight.Bold
+                    text = "Prescrição eletrônica com validade jurídica e envio por SMS/WhatsApp.",
+                    fontSize = 13.sp,
+                    color = MaterialTheme.colorScheme.onSecondaryContainer
                 )
-                Text(
-                    text = "Conexão Segura - WebRTC Ativo",
-                    color = Color.Green,
-                    fontSize = 12.sp
-                )
-            }
-
-            // Floating self-view
-            Box(
-                modifier = Modifier
-                    .align(Alignment.TopEnd)
-                    .padding(12.dp)
-                    .size(90.dp, 120.dp)
-                    .clip(RoundedCornerShape(8.dp))
-                    .background(Color.DarkGray)
-                    .border(1.dp, Color.White, RoundedCornerShape(8.dp)),
-                contentAlignment = Alignment.Center
-            ) {
-                Text("Sua Câmera", color = Color.White, fontSize = 10.sp)
             }
         }
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        // Actions Row
-        Row(
+        OutlinedTextField(
+            value = medicationQuery,
+            onValueChange = { medicationQuery = it },
+            label = { Text("Buscar medicamento na base Memed...") },
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceEvenly
+            leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
+            singleLine = true
+        )
+
+        Spacer(modifier = Modifier.height(16.dp))
+
+        Text("Medicamentos Prescritos na Receita Atual:", fontWeight = FontWeight.Bold, fontSize = 14.sp)
+        Spacer(modifier = Modifier.height(8.dp))
+
+        LazyColumn(
+            modifier = Modifier.weight(1f),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            IconButton(
-                onClick = { },
-                modifier = Modifier
-                    .size(56.dp)
-                    .clip(CircleShape)
-                    .background(MaterialTheme.colorScheme.surfaceVariant)
-            ) {
-                Icon(Icons.Default.Mic, contentDescription = "Mute")
-            }
-
-            IconButton(
-                onClick = { },
-                modifier = Modifier
-                    .size(56.dp)
-                    .clip(CircleShape)
-                    .background(MaterialTheme.colorScheme.surfaceVariant)
-            ) {
-                Icon(Icons.Default.Videocam, contentDescription = "Camera")
-            }
-
-            IconButton(
-                onClick = onOpenMemed,
-                modifier = Modifier
-                    .size(56.dp)
-                    .clip(CircleShape)
-                    .background(MaterialScheme.colorScheme.primaryContainer)
-            ) {
-                Icon(
-                    Icons.Default.Medication,
-                    contentDescription = "Memed Presrição",
-                    tint = MaterialTheme.colorScheme.onPrimaryContainer
-                )
-            }
-
-            IconButton(
-                onClick = onFinishConsultation,
-                modifier = Modifier
-                    .size(56.dp)
-                    .clip(CircleShape)
-                    .background(MaterialScheme.colorScheme.errorContainer)
-            ) {
-                Icon(
-                    Icons.Default.CallEnd,
-                    contentDescription = "Encerrar",
-                    tint = MaterialTheme.colorScheme.onErrorContainer
-                )
-            }
-        }
-    }
-}
-
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-fun MemedPrescriptionDialog(onDismiss: () -> Unit) {
-    var medicationSearch by remember { mutableStateOf("") }
-    val prescribedList = remember { mutableStateListOf("Dipirona Sódica 500mg - 1 cp 6/6h", "Amoxicilina 875mg - 1 cp 12/12h") }
-
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(Icons.Default.MedicalServices, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
-                Spacer(modifier = Modifier.width(8.dp))
-                Text("Módulo de Prescrição Memed")
-            }
-        },
-        text = {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(350.dp)
-            ) {
-                Text(
-                    text = "Emita receitas digitais válidas com assinatura ICP-Brasil integradas diretamente na consulta.",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-                Spacer(modifier = Modifier.height(12.dp))
-
-                OutlinedTextField(
-                    value = medicationSearch,
-                    onValueChange = { medicationSearch = it },
-                    label = { Text("Buscar medicamento na base Memed") },
+            items(selectedMedicines) { med ->
+                Card(
                     modifier = Modifier.fillMaxWidth(),
-                    singleLine = true,
-                    trailingIcon = {
-                        IconButton(onClick = {
-                            if (medicationSearch.isNotBlank()) {
-                                prescribedList.add(medicationSearch)
-                                medicationSearch = ""
-                            }
-                        }) {
-                            Icon(Icons.Default.Add, contentDescription = "Adicionar")
-                        }
-                    }
-                )
-
-                Spacer(modifier = Modifier.height(12.dp))
-                Text(text = "Medicamentos na Receita:", fontWeight = FontWeight.Bold, fontSize = 14.sp)
-                Spacer(modifier = Modifier.height(4.dp))
-
-                LazyColumn(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .weight(1f)
-                        .background(MaterialTheme.colorScheme.surfaceVariant, RoundedCornerShape(8.dp))
-                        .padding(8.dp)
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
                 ) {
-                    items(prescribedList) { med ->
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(vertical = 4.dp),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Text(text = "• $med", fontSize = 13.sp, modifier = Modifier.weight(1f))
-                            IconButton(onClick = { prescribedList.remove(med) }, modifier = Modifier.size(24.dp)) {
-                                Icon(Icons.Default.Close, contentDescription = "Remover", tint = MaterialTheme.colorScheme.error)
-                            }
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(12.dp),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Icon(Icons.Default.Medication, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+                            Spacer(modifier = Modifier.width(8.dp))
+                            Text(text = med, fontSize = 14.sp)
+                        }
+                        IconButton(onClick = { selectedMedicines.remove(med) }) {
+                            Icon(Icons.Default.Delete, contentDescription = "Remover", tint = MaterialTheme.colorScheme.error)
                         }
                     }
                 }
             }
-        },
-        confirmButton = {
-            Button(onClick = {
-                // Simulating prescription dispatch via SMS/WhatsApp
-                onDismiss()
-            }) {
-                Text("Assinar e Enviar por SMS")
-            }
-        },
-        dismissButton = {
-            TextButton(onClick = onDismiss) {
-                Text("Fechar")
+        }
+
+        Spacer(modifier = Modifier.height(16.dp))
+
+        Button(
+            onClick = { /* Assinar e Enviar */ },
+            modifier = Modifier.fillMaxWidth(),
+            colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary)
+        ) {
+            Icon(Icons.Default.Verified, contentDescription = null)
+            Spacer(modifier = Modifier.width(8.dp))
+            Text("Assinar Digitalmente e Enviar Receita")
+        }
+    }
+}
+
+@Composable
+fun ActiveTeleconsultDialog(
+    patient: TeleconsultPatient,
+    onDismiss: () -> Unit
+) {
+    var isMuted by remember { mutableStateOf(false) }
+    var isVideoOff by remember { mutableStateOf(false) }
+
+    androidx.compose.ui.window.Dialog(onDismissRequest = onDismiss) {
+        Surface(
+            modifier = Modifier
+                .fillMaxWidth()
+                .fillMaxHeight(0.85f),
+            shape = RoundedCornerShape(16.dp),
+            color = Color.Black
+        ) {
+            Box(modifier = Modifier.fillMaxSize()) {
+                // Video Stream Simulation Background
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .background(Color.DarkGray),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        Icon(
+                            Icons.Default.Person,
+                            contentDescription = null,
+                            modifier = Modifier.size(96.dp),
+                            tint = Color.LightGray
+                        )
+                        Spacer(modifier = Modifier.height(8.dp))
+                        Text(
+                            text = if (isVideoOff) "Câmera Desativada" else "Vídeo em Alta Definição (WebRTC)",
+                            color = Color.White,
+                            fontSize = 14.sp
+                        )
+                        Text(
+                            text = patient.name,
+                            color = Color.White,
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 20.sp
+                        )
+                    }
+                }
+
+                // Top Bar inside call
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(16.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Badge(containerColor = Color.Red) {
+                        Text("● REC", color = Color.White)
+                    }
+                    Text(patient.condition, color = Color.White, fontSize = 12.sp)
+                }
+
+                // Bottom Call Controls
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .align(Alignment.BottomCenter)
+                        .background(Color.Black.copy(alpha = 0.6f))
+                        .padding(16.dp),
+                    horizontalArrangement = Arrangement.SpaceEvenly,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    IconButton(
+                        onClick = { isMuted = !isMuted },
+                        modifier = Modifier
+                            .background(if (isMuted) Color.Red else Color.Gray, CircleShape)
+                    ) {
+                        Icon(
+                            if (isMuted) Icons.Default.MicOff else Icons.Default.Mic,
+                            contentDescription = "Mute",
+                            tint = Color.White
+                        )
+                    }
+
+                    IconButton(
+                        onClick = { isVideoOff = !isVideoOff },
+                        modifier = Modifier
+                            .background(if (isVideoOff) Color.Red else Color.Gray, CircleShape)
+                    ) {
+                        Icon(
+                            if (isVideoOff) Icons.Default.VideocamOff else Icons.Default.Videocam,
+                            contentDescription = "Video",
+                            tint = Color.White
+                        )
+                    }
+
+                    IconButton(
+                        onClick = onDismiss,
+                        modifier = Modifier
+                            .background(Color.Red, CircleShape)
+                    ) {
+                        Icon(
+                            Icons.Default.CallEnd,
+                            contentDescription = "Encerrar",
+                            tint = Color.White
+                        )
+                    }
+                }
             }
         }
-    )
+    }
 }

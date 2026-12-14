@@ -1,3 +1,15 @@
 <resources>
     <string name="app_name">MedSyncPro</string>
+    <string name="nav_dashboard">Omnichannel</string>
+    <string name="nav_financial">Financeiro</string>
+    <string name="nav_teleconsult">Teleconsulta</string>
+    <string name="dashboard_title">Central Omnichannel</string>
+    <string name="patient_list">Lista de Pacientes</string>
+    <string name="ai_insights">Insights de IA</string>
+    <string name="financial_title">Dashboard Financeiro</string>
+    <string name="total_revenue">Receita Total</string>
+    <string name="pending_payments">Pagamentos Pendentes</string>
+    <string name="teleconsult_title">Sala de Teleconsulta</string>
+    <string name="start_call">Iniciar Chamada</string>
+    <string name="end_call">Encerrar Chamada</string>
 </resources>

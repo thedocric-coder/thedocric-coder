@@ -5,10 +5,10 @@
 - **Arquivos Mapeados**: 11
 
 ## Módulos Compartimentalizados
-- **Core Build & Gradle**: Project root configurations, settings, and main application manifest.
-- **Local Storage & Data Domain**: Room Local Database, Entities, DAOs, and AI Orchestration Engine.
-- **UI Dashboards Compose**: Jetpack Compose screens for Omnichannel CRM, Financial Glosas, and Teleconsultation Hub.
-- **App Entry & Navigation**: Main application class, navigation graph, and entry point activity.
+- **Core & Build Configuration**: Provides global Gradle configurations, settings, manifest, and base application setup.
+- **Data & Local Storage**: Encapsulates Room Database, entities, DAOs, and repository implementations for offline-first architecture.
+- **UI Dashboards & Compose**: Implements Jetpack Compose dashboards for Omnichannel CRM, Financial/TISS, and Teleconsultation hub.
+- **App Entry & Navigation**: Initializes the application, sets up MainActivity, and manages navigation between dashboards and AI integrations.
 
 ## Build Automático
 Este repositório inclui `.github/workflows/android-build.yml` para compilar `app-debug.apk` automaticamente no GitHub Actions.

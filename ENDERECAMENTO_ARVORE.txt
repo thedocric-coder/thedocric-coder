@@ -3,36 +3,36 @@ Plataforma: MedSyncPro
 Pacote Android: com.platform.app973
 Diretório Base: /storage/emulated/0/Android/data/com.aistudio.nexusforge.xkpqzr/files/Documents/NexusForge/medsyncpro
 
-1. [Core Build & Gradle] -> settings.gradle.kts (328 bytes)
-   Prompt: Create the root settings.gradle.kts file for MedSyncPro including module inclusions.
+1. [Core & Build Configuration] -> settings.gradle.kts (533 bytes)
+   Prompt: Create the root settings.gradle.kts file including repositories and project name MedSyncPro.
 
-2. [Core Build & Gradle] -> build.gradle.kts (224 bytes)
-   Prompt: Create root build.gradle.kts with necessary plugins and buildscript settings.
+2. [Core & Build Configuration] -> build.gradle.kts (217 bytes)
+   Prompt: Create the root build.gradle.kts file configuring plugins like Android application and Kotlin.
 
-3. [Core Build & Gradle] -> app/src/main/AndroidManifest.xml (1480 bytes)
-   Prompt: Create AndroidManifest.xml for package com.platform.app973 with internet and storage permissions.
+3. [Core & Build Configuration] -> app/src/main/AndroidManifest.xml (1232 bytes)
+   Prompt: Create the AndroidManifest.xml for package com.platform.app973 including Internet and Camera permissions.
 
-4. [Local Storage & Data Domain] -> app/src/main/java/com/platform/app973/data/PatientEntity.kt (475 bytes)
-   Prompt: Create Room Entity representing patients, financial records, and conversation history.
+4. [Core & Build Configuration] -> app/build.gradle.kts (2359 bytes)
+   Prompt: Create app/build.gradle.kts with dependencies for Jetpack Compose, Room database, and Lifecycle components.
 
-5. [Local Storage & Data Domain] -> app/src/main/java/com/platform/app973/data/MedSyncDatabase.kt (921 bytes)
-   Prompt: Create Room Database abstract class for local encryption and offline access.
+5. [Data & Local Storage] -> app/src/main/java/com/platform/app973/data/AppDatabase.kt (909 bytes)
+   Prompt: Create the Room Database class AppDatabase for com.platform.app973 with offline capabilities.
 
-6. [Local Storage & Data Domain] -> app/src/main/java/com/platform/app973/core/CoreAiEngine.kt (3088 bytes)
-   Prompt: Create CoreAiEngine for message triage, temperature analysis, and scheduling automations.
+6. [Data & Local Storage] -> app/src/main/java/com/platform/app973/data/PatientEntity.kt (524 bytes)
+   Prompt: Create the Room Entity for Patient and CRM data records.
 
-7. [UI Dashboards Compose] -> app/src/main/java/com/platform/app973/ui/OmnichannelScreen.kt (15004 bytes)
-   Prompt: Create Jetpack Compose screen for WhatsApp Multi-Account omnichannel CRM and AI suggestions.
+7. [UI Dashboards & Compose] -> app/src/main/java/com/platform/app973/ui/OmnichannelDashboardScreen.kt (14390 bytes)
+   Prompt: Create Jetpack Compose screen for Central Omnichannel & WhatsApp Multi-Contas with AI suggestions.
 
-8. [UI Dashboards Compose] -> app/src/main/java/com/platform/app973/ui/FinancialScreen.kt (6953 bytes)
-   Prompt: Create Jetpack Compose screen for PJ cash flow, TISS guide calculations, and team payouts.
+8. [UI Dashboards & Compose] -> app/src/main/java/com/platform/app973/ui/FinancialDashboardScreen.kt (13885 bytes)
+   Prompt: Create Jetpack Compose screen for Gestão Financeira & Glosas TISS with cash flow and calculation widgets.
 
-9. [UI Dashboards Compose] -> app/src/main/java/com/platform/app973/ui/TeleconsultScreen.kt (17227 bytes)
-   Prompt: Create Jetpack Compose screen for online teleconsultation, waiting room timer, and Memed prescription integration.
+9. [UI Dashboards & Compose] -> app/src/main/java/com/platform/app973/ui/TeleconsultScreen.kt (16378 bytes)
+   Prompt: Create Jetpack Compose screen for Hub de Teleconsulta & Memed with waiting room timer and prescription tools.
 
-10. [App Entry & Navigation] -> app/src/main/java/com/platform/app973/MedSyncApp.kt (0 bytes)
-   Prompt: Create Application class for global DI and initialization.
+10. [App Entry & Navigation] -> app/src/main/java/com/platform/app973/MainActivity.kt (4014 bytes)
+   Prompt: Create MainActivity.kt setting up Jetpack Navigation and loading the MedSyncPro composable UI structure.
 
-11. [App Entry & Navigation] -> app/src/main/java/com/platform/app973/MainActivity.kt (0 bytes)
-   Prompt: Create MainActivity hosting the NavHost for Omnichannel, Financial, and Teleconsult dashboards.
+11. [App Entry & Navigation] -> app/src/main/res/values/strings.xml (778 bytes)
+   Prompt: Create strings.xml containing localized labels for MedSyncPro application, dashboards, and AI modules.
 

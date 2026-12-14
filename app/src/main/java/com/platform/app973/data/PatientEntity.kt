@@ -9,11 +9,12 @@ data class PatientEntity(
     val id: Long = 0L,
     val name: String,
     val age: Int,
-    val condition: String,
-    val financialStatus: String,
-    val balance: Double,
-    val lastInteraction: String,
-    val conversationHistory: String,
-    val teleconsultLink: String,
-    val aiRiskAssessment: String
+    val gender: String,
+    val phone: String,
+    val email: String,
+    val medicalHistory: String,
+    val lastVisitDate: String,
+    val crmStatus: String, // e.g., "Active", "Pending Follow-up", "Inactive"
+    val assignedDoctor: String,
+    val balanceDue: Double
 )
