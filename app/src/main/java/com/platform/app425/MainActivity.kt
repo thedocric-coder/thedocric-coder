@@ -1,64 +1,100 @@
 package com.platform.app425
 
+import android.Manifest
+import android.content.pm.PackageManager
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
+import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
-import androidx.navigation.compose.NavHost
-import androidx.navigation.compose.composable
-import androidx.navigation.compose.rememberNavController
-import com.platform.app425.ui.ChatScreen
+import androidx.core.content.ContextCompat
+import androidx.room.Room
+import com.platform.app425.data.AppDatabase
+import com.platform.app425.data.MetaGraphApiBridge
 import com.platform.app425.ui.ConversationListScreen
-import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.lightColorScheme
-import androidx.compose.ui.graphics.Color
+import com.platform.app425.ui.InteractiveChatScreen
+import com.platform.app425.ui.VideoConsultationScreen
 
 class MainActivity : ComponentActivity() {
+
+    private val requestPermissionLauncher = registerForActivityResult(
+        ActivityResultContracts.RequestMultiplePermissions()
+    ) { permissions ->
+        // Handle permissions if needed
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
-        setContent {
-            val lightColors = lightColorScheme(
-                primary = Color(0xFF075E54),
-                onPrimary = Color.White,
-                secondary = Color(0xFF128C7E),
-                onSecondary = Color.White,
-                background = Color(0xFFECE5DD),
-                surface = Color.White,
-                onSurface = Color.Black
-            )
 
-            MaterialTheme(colorScheme = lightColors) {
+        checkAndRequestPermissions()
+
+        val db = Room.databaseBuilder(
+            applicationContext,
+            AppDatabase::class.java,
+            "nexus_whatsapp_db"
+        ).fallbackToDestructiveMigration().build()
+
+        val apiBridge = MetaGraphApiBridge(db.messageDao())
+
+        setContent {
+            MaterialTheme {
                 Surface(
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background
                 ) {
-                    val navController = rememberNavController()
-                    NavHost(
-                        navController = navController,
-                        startDestination = "conversation_list"
-                    ) {
-                        composable("conversation_list") {
+                    var currentScreen by remember { mutableStateOf("conversations") }
+                    var activeChatId by remember { mutableStateOf<String?>(null) }
+
+                    when (currentScreen) {
+                        "conversations" -> {
                             ConversationListScreen(
-                                onNavigateToChat = { contactPhone ->
-                                    navController.navigate("chat/$contactPhone")
+                                messageDao = db.messageDao(),
+                                onSelectConversation = { chatId ->
+                                    activeChatId = chatId
+                                    currentScreen = "chat"
+                                },
+                                onStartVideo = {
+                                    currentScreen = "video"
                                 }
                             )
                         }
-                        composable("chat/{contactPhone}") { backStackEntry ->
-                            val contactPhone = backStackEntry.arguments?.getString("contactPhone") ?: ""
-                            ChatScreen(
-                                contactPhone = contactPhone,
-                                onBack = { navController.popBackStack() }
+                        "chat" -> {
+                            InteractiveChatScreen(
+                                chatId = activeChatId ?: "default_chat",
+                                messageDao = db.messageDao(),
+                                apiBridge = apiBridge,
+                                onBack = { currentScreen = "conversations" },
+                                onOpenVideo = { currentScreen = "video" }
+                            )
+                        }
+                        "video" -> {
+                            VideoConsultationScreen(
+                                onEndCall = { currentScreen = "conversations" }
                             )
                         }
                     }
                 }
             }
+        }
+    }
+
+    private fun checkAndRequestPermissions() {
+        val requiredPermissions = mutableListOf(
+            Manifest.
+permission.CAMERA,
+            Manifest.permission.RECORD_AUDIO
+        )
+
+        val missingPermissions = requiredPermissions.filter {
+            ContextCompat.checkSelfPermission(this, it) != PackageManager.PERMISSION_GRANTED
+        }
+
+        if (missingPermissions.isNotEmpty()) {
+            requestPermissionLauncher.launch(missingPermissions.toTypedArray())
         }
     }
 }

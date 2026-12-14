@@ -2,15 +2,39 @@ package com.platform.app425.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Search
-import androidx.compose.material3.*
-import androidx.compose.runtime.*
+import androidx.compose.material.icons.filled.Videocam
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -19,46 +43,38 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.platform.app425.data.MessageEntity
+import com.platform.app425.data.RoomMessageEntity
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
-import java.text.SimpleDateFormat
-import java.util.Date
-import java.util.Locale
 
-data class Conversation(
-    val contactName: String,
+data class ConversationItem(
+    val id: String,
+    val patientName: String,
     val lastMessage: String,
-    val timestamp: Long,
+    val timestamp: String,
     val unreadCount: Int,
-    val status: AgentStatus
+    val isOnline: Boolean
 )
-
-enum class AgentStatus(val label: String, val color: Color) {
-    ACTIVE("Active", Color(0xFF2E7D32)),
-    PENDING("Pending", Color(0xFFEF6C00)),
-    RESOLVED("Resolved", Color(0xFF1565C0))
-}
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ConversationListScreen(
-    onConversationClick: (String) -> Unit
+    onNavigateToChat: (String) -> Unit,
+    onNavigateToVideo: (String) -> Unit
 ) {
-    var searchQuery by remember { mutableStateOf("") }
-    
-    // Local mock data simulating Room DB StateFlow
-    val conversations = remember {
+    val sampleConversations = remember {
         listOf(
-            Conversation("Alice Smith", "Hello, I need help with my order.", System.currentTimeMillis() - 300000, 2, AgentStatus.ACTIVE),
-            Conversation("Bob Johnson", "Thanks for your assistance!", System.currentTimeMillis() - 3600000, 0, AgentStatus.RESOLVED),
-            Conversation("Charlie Davis", "When will my package arrive?", System.currentTimeMillis() - 7200000, 1, AgentStatus.PENDING),
-            Conversation("Diana Prince", "Can I change my shipping address?", System.currentTimeMillis() - 86400000, 0, AgentStatus.ACTIVE)
+            ConversationItem("1", "Dr. House Patient", "Need refill on prescription for hypertension", "10:42 AM", 2, true),
+            ConversationItem("2", "Maria Silva", "Test results look completely normal.", "Yesterday", 0, false),
+            ConversationItem("3", "Carlos Eduardo", "Can we reschedule our video consultation?", "Yesterday", 1, true),
+            ConversationItem("4", "Ana Paula", "Thanks for the quick advice!", "2 days ago", 0, false)
         )
     }
 
-    val filteredConversations = conversations.filter {
-        it.contactName.contains(searchQuery, ignoreCase = true) ||
+    var searchQuery by remember { mutableStateOf("") }
+    
+    val filteredConversations = sampleConversations.filter {
+        it.patientName.contains(searchQuery, ignoreCase = true) ||
         it.lastMessage.contains(searchQuery, ignoreCase = true)
     }
 
@@ -66,47 +82,54 @@ fun ConversationListScreen(
         topBar = {
             TopAppBar(
                 title = { Text("Nexus WhatsApp Agent", fontWeight = FontWeight.Bold) },
-                colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.primaryContainer,
-                    titleContentColor = MaterialTheme.colorScheme.onPrimaryContainer
-                )
+                actions = {
+                    IconButton(onClick = { onNavigateToVideo("room_default") }) {
+                        Icon(
+                            imageVector = Icons.Default.Videocam,
+                            contentDescription = "Start Video Consultation",
+                            tint = MaterialTheme.colorScheme.primary
+                        )
+                    }
+                }
             )
         }
-    ) { paddingValues ->
+    ) { innerPadding ->
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(paddingValues)
-                .background(MaterialTheme.colorScheme.background)
+                .padding(innerPadding)
+                .padding(horizontal = 16.dp)
         ) {
+            Spacer(modifier = Modifier.height(8.dp))
+            
             // SearchBar
             OutlinedTextField(
                 value = searchQuery,
                 onValueChange = { searchQuery = it },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(16.dp),
+                modifier = Modifier.fillMaxWidth(),
                 placeholder = { Text("Search conversations...") },
-                leadingIcon = { Icon(Icons.Default.Search, contentDescription = "Search Icon") },
+                leadingIcon = {
+                    Icon(
+                        imageVector = Icons.Default.Search,
+                        contentDescription = "Search Icon"
+                    )
+                },
                 shape = RoundedCornerShape(24.dp),
-                singleLine = true,
-                colors = OutlinedTextFieldDefaults.colors(
-                    focusedBorderColor = MaterialTheme.colorScheme.primary,
-                    unfocusedBorderColor = MaterialTheme.colorScheme.outline
-                )
+                singleLine = true
             )
 
-            // Conversation List
+            Spacer(modifier = Modifier.height(16.dp))
+
+            // LazyColumn of PatientCard items
             LazyColumn(
-                modifier = Modifier.fillMaxSize(),
-                contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
+                modifier = Modifier.fillMaxSize()
             ) {
-                items(filteredConversations) { conversation ->
-                    ConversationItemCard(
+                items(filteredConversations, key = { it.id }) { conversation ->
+                    PatientCard(
                         conversation = conversation,
-                        onClick = { onConversationClick(conversation.contactName) }
+                        onClick = { onNavigateToChat(conversation.id) }
                     )
+                    Spacer(modifier = Modifier.height(8.dp))
                 }
             }
         }
@@ -114,65 +137,76 @@ fun ConversationListScreen(
 }
 
 @Composable
-fun ConversationItemCard(
-    conversation: Conversation,
+fun PatientCard(
+    conversation: ConversationItem,
     onClick: () -> Unit
 ) {
     Card(
         modifier = Modifier
             .fillMaxWidth()
             .clickable(onClick = onClick),
-        shape = RoundedCornerShape(12.dp),
+        shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surface
-        ),
-        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+            containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)
+        )
     ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(12.dp),
+                .padding(16.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            // Avatar Placeholder
+            // Avatar with online indicator
             Box(
-                modifier = Modifier
-                    .size(48.dp)
-                    .clip(CircleShape)
-                    .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.2f)),
-                contentAlignment = Alignment.Center
+                modifier = Modifier.size(50.dp)
             ) {
-                Text(
-                    text = conversation.contactName.take(1).uppercase(),
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.primary,
-                    fontSize = 20.sp
-                )
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .clip(CircleShape)
+                        .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.2f)),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        text = conversation.patientName.take(2).uppercase(),
+                        color = MaterialTheme.colorScheme.primary,
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 18.sp
+                    )
+                }
+                if (conversation.isOnline) {
+                    Box(
+                        modifier = Modifier
+                            .size(12.dp)
+                            .clip(CircleShape)
+                            .background(Color(0xFF4CAF50))
+                            .align(Alignment.BottomEnd)
+                    )
+                }
             }
 
-            Spacer(modifier = Modifier.width(12.dp))
+            Spacer(modifier = Modifier.width(16.dp))
 
             // Details
             Column(
-                modifier = Modifier.weight(1.dp)
+                modifier = Modifier.weight(1f)
             ) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
+                    verticalAlignment
+ = Alignment.CenterVertically
                 ) {
                     Text(
-                        text = conversation.contactName,
+                        text = conversation.patientName,
                         fontWeight = FontWeight.Bold,
                         fontSize = 16.sp,
                         color = MaterialTheme.colorScheme.onSurface,
+                        modifier = Modifier.weight(1f),
                         maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.weight(1f)
+                        overflow = TextOverflow.Ellipsis
                     )
-                    
                     Text(
-                        text = formatTimestamp(conversation.timestamp),
+                        text = conversation.timestamp,
                         fontSize = 12.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -182,57 +216,43 @@ fun ConversationItemCard(
 
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
                         text = conversation.lastMessage,
                         fontSize = 14.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.weight(1f),
                         maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.weight(1f)
+                        overflow = TextOverflow.Ellipsis
                     )
 
                     if (conversation.unreadCount > 0) {
                         Spacer(modifier = Modifier.width(8.dp))
-                        Badge(
-                            containerColor = MaterialTheme.colorScheme.primary
-                        ) {
-                            Text(
-                                text = conversation.unreadCount.toString(),
-                                color = MaterialTheme.colorScheme.onPrimary,
-                                fontSize = 10.sp
-                            )
-                        }
+                        UnreadBadge(count = conversation.unreadCount)
                     }
                 }
-
-                Spacer(modifier = Modifier.height(6.dp))
-
-                StatusBadge(status = conversation.status)
             }
         }
     }
 }
 
 @Composable
-fun StatusBadge(status: AgentStatus) {
-    Surface(
-        shape = RoundedCornerShape(4.dp),
-        color = status.color.copy(alpha = 0.15f)
+fun UnreadBadge(count: Int) {
+    Box(
+        modifier = accessor: {
+            Modifier
+        }
+            .clip(CircleShape)
+            .background(MaterialTheme.colorScheme.primary)
+            .padding(horizontal = 8.dp, vertical = 4.dp),
+        contentAlignment = Alignment.Center
     ) {
         Text(
-            text = status.label,
-            modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
-            color = status.color,
-            fontSize = 10.sp,
-            fontWeight = FontWeight.SemiBold
+            text = count.toString(),
+            color = MaterialTheme.colorScheme.onPrimary,
+            fontSize = 12.sp,
+            fontWeight = FontWeight.Bold
         )
     }
-}
-
-private fun formatTimestamp(timestamp: Long): String {
-    val sdf = SimpleDateFormat("HH:mm", Locale.getDefault())
-    return sdf.format(Date(timestamp))
 }
