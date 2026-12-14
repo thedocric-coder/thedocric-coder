@@ -3,36 +3,42 @@ Plataforma: NexusWhatsAppAgent
 Pacote Android: com.platform.app425
 Diretório Base: /storage/emulated/0/Android/data/com.aistudio.nexusforge.xkpqzr/files/Documents/NexusForge/nexuswhatsappagent
 
-1. [Core Build & Gradle] -> settings.gradle.kts (541 bytes)
-   Prompt: Create settings.gradle.kts defining repositories and the app module.
+1. [Core Build and Configuration] -> settings.gradle.kts (541 bytes)
+   Prompt: Gere o arquivo settings.gradle.kts incluindo os repositórios necessários e os módulos da aplicação.
 
-2. [Core Build & Gradle] -> build.gradle.kts (217 bytes)
-   Prompt: Create root build.gradle.kts with necessary plugins configuration.
+2. [Core Build and Configuration] -> build.gradle.kts (217 bytes)
+   Prompt: Gere o build.gradle.kts root com as versões dos plugins para Compose, Kotlin e Android.
 
-3. [Core Build & Gradle] -> app/src/main/AndroidManifest.xml (1175 bytes)
-   Prompt: Create AndroidManifest.xml with Internet and Camera permissions and MainActivity declaration.
+3. [Core Build and Configuration] -> app/src/main/AndroidManifest.xml (1176 bytes)
+   Prompt: Gere o AndroidManifest.xml declarando permissões de Internet, Câmera, Gravação de Áudio e a MainActivity.
 
-4. [Local Storage & Domain] -> app/src/main/java/com/platform/app425/data/MessageEntity.kt (376 bytes)
-   Prompt: Create Room Entity for messages and consultations using androidx.room annotations.
+4. [Core Build and Configuration] -> app/src/main/res/values/strings.xml (618 bytes)
+   Prompt: Gere o arquivo strings.xml com os títulos e labels do aplicativo NexusWhatsAppAgent.
 
-5. [Local Storage & Domain] -> app/src/main/java/com/platform/app425/data/AppDatabase.kt (843 bytes)
-   Prompt: Create Room Database abstract class for App425.
+5. [Local Storage and Domain] -> app/src/main/java/com/platform/app425/data/MessageEntity.kt (313 bytes)
+   Prompt: Gere a entidade Room para mensagens do WhatsApp com id, sender, text e timestamp.
 
-6. [Local Storage & Domain] -> app/src/main/java/com/platform/app425/domain/FinancialCalculatorEngine.kt (3429 bytes)
-   Prompt: Create Kotlin engine for surgical package and installment cost calculations.
+6. [Local Storage and Domain] -> app/src/main/java/com/platform/app425/data/AppDatabase.kt (837 bytes)
+   Prompt: Gere a classe abstrata AppDatabase do Room integrando as entidades locais.
 
-7. [UI Dashboards Compose] -> app/src/main/java/com/platform/app425/ui/ChatDashboardScreen.kt (16147 bytes)
-   Prompt: Create Jetpack Compose screen for WhatsApp conversation lists and interactive chat.
+7. [Services and Integrations] -> app/src/main/java/com/platform/app425/services/MetaApiService.kt (521 bytes)
+   Prompt: Gere a interface Retrofit para comunicação com a Meta Graph API do WhatsApp.
 
-8. [UI Dashboards Compose] -> app/src/main/java/com/platform/app425/ui/VideoCallScreen.kt (7598 bytes)
-   Prompt: Create Jetpack Compose screen for WebRTC video consultation controls.
+8. [Services and Integrations] -> app/src/main/java/com/platform/app425/services/WebRtcManager.kt (1844 bytes)
+   Prompt: Gere o gerenciador WebRTC para chamadas de vídeo P2P locais em Android.
 
-9. [UI Dashboards Compose] -> app/src/main/java/com/platform/app425/ui/FinancialDashboardScreen.kt (9401 bytes)
-   Prompt: Create Jetpack Compose screen for surgical cost calculator and financial dashboard.
+9. [Services and Integrations] -> app/src/main/java/com/platform/app425/services/TfliteInferenceEngine.kt (2560 bytes)
+   Prompt: Gere o motor de inferência local utilizando TFLite para respostas automáticas.
 
-10. [UI Dashboards Compose] -> app/src/main/res/values/strings.xml (1018 bytes)
-   Prompt: Create strings.xml containing app name and UI labels.
+10. [UI Dashboards Compose] -> app/src/main/java/com/platform/app425/MainActivity.kt (3532 bytes)
+   Prompt: Gere a MainActivity configurando o Compose e a navegação principal entre os dashboards.
 
-11. [App Entry & Navigation] -> app/src/main/java/com/platform/app425/MainActivity.kt (4469 bytes)
-   Prompt: Create MainActivity hosting the NavHost and Compose navigation between chat, video, and finance.
+11. [UI Dashboards Compose] -> app/src/main/java/com/platform/app425/ui/ChatDashboardScreen.kt (0 bytes)
+   Prompt: Gere a tela Jetpack Compose para a Lista de Conversas WhatsApp e chat interativo com PatientCard e MessageBubble.
+
+12. [UI Dashboards Compose] -> app/src/main/java/com/platform/app425/ui/VideoCallScreen.kt (0 bytes)
+   Prompt: Gere a tela Jetpack Compose para a Videoconsulta Médica com VideoSurfaceRenderer e controles de áudio/vídeo.
+
+13. [UI Dashboards Compose] -> app/src/main/java/com/platform/app425/ui/SurgeryFinanceScreen.kt (0 bytes)
+   Prompt: Gere a tela Jetpack Compose para o Dashboard Financeiro de Cirurgias e Calculadora de Pacote Cirúrgico.
 

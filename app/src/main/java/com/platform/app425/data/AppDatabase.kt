@@ -19,7 +19,7 @@ abstract class AppDatabase : RoomDatabase() {
                 val instance = Room.databaseBuilder(
                     context.applicationContext,
                     AppDatabase::class.java,
-                    "nexus_whatsapp_agent_database"
+                    "nexus_whatsapp_database"
                 ).build()
                 INSTANCE = instance
                 instance

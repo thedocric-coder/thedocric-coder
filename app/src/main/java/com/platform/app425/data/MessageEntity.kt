@@ -9,7 +9,5 @@ data class MessageEntity(
     val id: Long = 0L,
     val sender: String,
     val text: String,
-    val timestamp: Long = System.currentTimeMillis(),
-    val isUser: Boolean,
-    val category: String = "General"
+    val timestamp: Long = System.currentTimeMillis()
 )
