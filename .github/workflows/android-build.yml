@@ -23,7 +23,7 @@ jobs:
         with:
           gradle-version: '8.10.2'
 
-      - name: Build Debug APK (BluetoothAutomationHub)
+      - name: Build Debug APK (NexusWhatsAppAgent)
         run: gradle :app:assembleDebug --no-daemon
 
       - name: Upload APK artifact

@@ -1,35 +1,38 @@
 === NEXUSFORGE :: ARQUIVO DE ENDEREÇAMENTO E PROMPTS ===
-Plataforma: BluetoothAutomationHub
-Pacote Android: com.platform.generated
-Diretório Base: /storage/emulated/0/Android/data/com.aistudio.nexusforge.xkpqzr/files/Documents/NexusForge/bluetoothautomationhub
+Plataforma: NexusWhatsAppAgent
+Pacote Android: com.platform.app425
+Diretório Base: /storage/emulated/0/Android/data/com.aistudio.nexusforge.xkpqzr/files/Documents/NexusForge/nexuswhatsappagent
 
-1. [Core Build Gradle] -> settings.gradle.kts (340 bytes)
-   Prompt: Create root settings.gradle.kts for BluetoothAutomationHub including repositories and module inclusions.
+1. [Core Build & Navigation] -> settings.gradle.kts (541 bytes)
+   Prompt: Create settings.gradle.kts including repositories and module inclusions for app and feature modules.
 
-2. [Core Build Gradle] -> build.gradle.kts (456 bytes)
-   Prompt: Create root build.gradle.kts defining plugins, Kotlin version, and common configurations.
+2. [Core Build & Navigation] -> app/build.gradle.kts (2722 bytes)
+   Prompt: Create app/build.gradle.kts with dependencies for Jetpack Compose, Room, WorkManager, and Retrofit.
 
-3. [Local Storage & Domain] -> app/src/main/java/com/platform/generated/data/AutomationEntity.kt (371 bytes)
-   Prompt: Create Room entity for storing Bluetooth device history and automation rules.
+3. [Core Build & Navigation] -> app/src/main/AndroidManifest.xml (1046 bytes)
+   Prompt: Create AndroidManifest.xml requesting INTERNET, ACCESS_NETWORK_STATE, and WAKE_LOCK permissions, registering MainActivity.
 
-4. [Local Storage & Domain] -> app/src/main/java/com/platform/generated/data/AppDatabase.kt (735 bytes)
-   Prompt: Create Room database abstract class with DAO access methods.
+4. [Core Build & Navigation] -> app/src/main/java/com/platform/app425/MainActivity.kt (2594 bytes)
+   Prompt: Create MainActivity.kt initializing Compose theme and hosting the main dashboard navigation.
 
-5. [Bluetooth Engine & Service] -> app/src/main/java/com/platform/generated/bluetooth/BluetoothManager.kt (5617 bytes)
-   Prompt: Create Bluetooth LE manager handling device discovery, connection, and signal detection.
+5. [Data and Room Persistence] -> app/src/main/java/com/platform/app425/data/MessageEntity.kt (308 bytes)
+   Prompt: Create Room Entity representing WhatsApp chat messages with id, sender, timestamp, body, and status.
 
-6. [Bluetooth Engine & Service] -> app/src/main/java/com/platform/generated/bluetooth/BluetoothScanWorker.kt (811 bytes)
-   Prompt: Create WorkManager background worker for continuous and secure peripheral scanning.
+6. [Data and Room Persistence] -> app/src/main/java/com/platform/app425/data/MessageDao.kt (1048 bytes)
+   Prompt: Create Room DAO for inserting, updating, and querying MessageEntity using Kotlin Flows.
 
-7. [UI Dashboards & Navigation] -> app/src/main/AndroidManifest.xml (1733 bytes)
-   Prompt: Create AndroidManifest.xml declaring permissions for Bluetooth and Internet, and registering MainActivity and WorkManager.
+7. [Data and Room Persistence] -> app/src/main/java/com/platform/app425/data/WhatsAppSyncWorker.kt (1381 bytes)
+   Prompt: Create WorkManager Worker to simulate polling and syncing messages into the local Room database.
 
-8. [UI Dashboards & Navigation] -> app/src/main/res/values/strings.xml (0 bytes)
-   Prompt: Create strings.xml containing app name and UI labels.
+8. [Meta WhatsApp API Bridge] -> app/src/main/java/com/platform/app425/api/WhatsAppApiService.kt (508 bytes)
+   Prompt: Create Retrofit service interface defining endpoints for Meta WhatsApp Cloud API messaging.
 
-9. [UI Dashboards & Navigation] -> app/src/main/java/com/platform/generated/ui/MainActivity.kt (0 bytes)
-   Prompt: Create MainActivity initializing Compose UI and Bluetooth permissions handling.
+9. [Meta WhatsApp API Bridge] -> app/src/main/java/com/platform/app425/api/MetaGraphRepository.kt (4144 bytes)
+   Prompt: Create repository handling network calls to Meta API and mapping responses.
 
-10. [UI Dashboards & Navigation] -> app/src/main/java/com/platform/generated/ui/DashboardScreen.kt (0 bytes)
-   Prompt: Create Jetpack Compose Dashboard screen for managing connected devices and visualizing alerts.
+10. [UI Chat Dashboard Compose] -> app/src/main/java/com/platform/app425/ui/ConversationListScreen.kt (8755 bytes)
+   Prompt: Create Jetpack Compose screen showing active conversations with SearchBar, StatusBadge, and ConversationItemCard.
+
+11. [UI Chat Dashboard Compose] -> app/src/main/java/com/platform/app425/ui/ChatScreen.kt (12911 bytes)
+   Prompt: Create Jetpack Compose interactive chat screen with MessageBubble, AttachmentPicker, and SendButton.
 
