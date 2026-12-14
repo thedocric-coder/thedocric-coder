@@ -3,36 +3,39 @@ Plataforma: NexusWhatsAppAgent
 Pacote Android: com.platform.app425
 Diretório Base: /storage/emulated/0/Android/data/com.aistudio.nexusforge.xkpqzr/files/Documents/NexusForge/nexuswhatsappagent
 
-1. [Core Build & Navigation] -> settings.gradle.kts (541 bytes)
-   Prompt: Create settings.gradle.kts including repositories and module inclusions for app and feature modules.
+1. [core] -> settings.gradle.kts (609 bytes)
+   Prompt: Create the root settings.gradle.kts file declaring repositories and modules (:app, :core, :data, :domain, :ui).
 
-2. [Core Build & Navigation] -> app/build.gradle.kts (2722 bytes)
-   Prompt: Create app/build.gradle.kts with dependencies for Jetpack Compose, Room, WorkManager, and Retrofit.
+2. [core] -> build.gradle.kts (217 bytes)
+   Prompt: Create the root build.gradle.kts file with buildscript plugins and dependencies definitions.
 
-3. [Core Build & Navigation] -> app/src/main/AndroidManifest.xml (1046 bytes)
-   Prompt: Create AndroidManifest.xml requesting INTERNET, ACCESS_NETWORK_STATE, and WAKE_LOCK permissions, registering MainActivity.
+3. [data] -> app/src/main/java/com/platform/app425/data/local/MessageEntity.kt (418 bytes)
+   Prompt: Create Room Entity representing WhatsApp messages and metadata for local persistence.
 
-4. [Core Build & Navigation] -> app/src/main/java/com/platform/app425/MainActivity.kt (2594 bytes)
-   Prompt: Create MainActivity.kt initializing Compose theme and hosting the main dashboard navigation.
+4. [data] -> app/src/main/java/com/platform/app425/data/local/WhatsAppDatabase.kt (938 bytes)
+   Prompt: Create Room Database abstract class for the local storage.
 
-5. [Data and Room Persistence] -> app/src/main/java/com/platform/app425/data/MessageEntity.kt (308 bytes)
-   Prompt: Create Room Entity representing WhatsApp chat messages with id, sender, timestamp, body, and status.
+5. [data] -> app/src/main/java/com/platform/app425/data/remote/MetaApiService.kt (1290 bytes)
+   Prompt: Create Retrofit interface for Meta Graph API communication to send and receive messages.
 
-6. [Data and Room Persistence] -> app/src/main/java/com/platform/app425/data/MessageDao.kt (1048 bytes)
-   Prompt: Create Room DAO for inserting, updating, and querying MessageEntity using Kotlin Flows.
+6. [domain] -> app/src/main/java/com/platform/app425/domain/sync/WhatsAppSyncWorker.kt (1464 bytes)
+   Prompt: Create WorkManager Worker to synchronize messages from Meta API and persist them in Room DB.
 
-7. [Data and Room Persistence] -> app/src/main/java/com/platform/app425/data/WhatsAppSyncWorker.kt (1381 bytes)
-   Prompt: Create WorkManager Worker to simulate polling and syncing messages into the local Room database.
+7. [domain] -> app/src/main/java/com/platform/app425/domain/repository/ChatRepository.kt (1918 bytes)
+   Prompt: Create repository implementation coordinating local Room data and remote Meta API bridge.
 
-8. [Meta WhatsApp API Bridge] -> app/src/main/java/com/platform/app425/api/WhatsAppApiService.kt (508 bytes)
-   Prompt: Create Retrofit service interface defining endpoints for Meta WhatsApp Cloud API messaging.
+8. [ui] -> app/src/main/AndroidManifest.xml (1123 bytes)
+   Prompt: Create AndroidManifest.xml with permissions for internet and background work, declaring MainActivity.
 
-9. [Meta WhatsApp API Bridge] -> app/src/main/java/com/platform/app425/api/MetaGraphRepository.kt (4144 bytes)
-   Prompt: Create repository handling network calls to Meta API and mapping responses.
+9. [ui] -> app/src/main/res/values/strings.xml (400 bytes)
+   Prompt: Create strings.xml containing app name and labels for chat and dashboard.
 
-10. [UI Chat Dashboard Compose] -> app/src/main/java/com/platform/app425/ui/ConversationListScreen.kt (8755 bytes)
-   Prompt: Create Jetpack Compose screen showing active conversations with SearchBar, StatusBadge, and ConversationItemCard.
+10. [ui] -> app/src/main/java/com/platform/app425/ui/MainActivity.kt (2037 bytes)
+   Prompt: Create MainActivity hosting the Compose navigation graph for WhatsApp agent dashboards.
 
-11. [UI Chat Dashboard Compose] -> app/src/main/java/com/platform/app425/ui/ChatScreen.kt (12911 bytes)
-   Prompt: Create Jetpack Compose interactive chat screen with MessageBubble, AttachmentPicker, and SendButton.
+11. [ui] -> app/src/main/java/com/platform/app425/ui/dashboard/ConversationListScreen.kt (9068 bytes)
+   Prompt: Create Jetpack Compose screen showing active conversations, search bar, and status badges.
+
+12. [ui] -> app/src/main/java/com/platform/app425/ui/chat/ChatScreen.kt (7672 bytes)
+   Prompt: Create Jetpack Compose interactive chat screen with message bubbles, attachment picker, and send button.
 

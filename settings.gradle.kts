@@ -21,3 +21,7 @@ dependencyResolutionManagement {
 
 rootProject.name = "NexusWhatsAppAgent"
 include(":app")
+include(":core")
+include(":data")
+include(":domain")
+include(":ui")

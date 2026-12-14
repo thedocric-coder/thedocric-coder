@@ -1,3 +1,10 @@
 <resources>
     <string name="app_name">NexusWhatsAppAgent</string>
+    
+<string name="dashboard_title">Conversations</string>
+    <string name="chat_title">Chat</string>
+    <string name="type_message">Type a message...</string>
+    <string name="send">Send</string>
+    <string name="empty_conversations">No conversations found</string>
+    <string name="status_online">Online</string>
 </resources>
