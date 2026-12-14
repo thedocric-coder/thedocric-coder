@@ -8,7 +8,8 @@ data class MessageEntity(
     @PrimaryKey(autoGenerate = true)
     val id: Long = 0L,
     val sender: String,
-    val timestamp: Long,
-    val body: String,
-    val status: String
+    val text: String,
+    val timestamp: Long = System.currentTimeMillis(),
+    val isUser: Boolean,
+    val category: String = "General"
 )

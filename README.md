@@ -5,10 +5,10 @@
 - **Arquivos Mapeados**: 11
 
 ## Módulos Compartimentalizados
-- **Core Build and Configuration**: Provides Gradle setup, project settings, manifests, and main application entry point.
-- **Data and Local Services**: Handles Room database persistence, Retrofit integration with Meta Cloud API, and WorkManager sync.
-- **WebRTC Video Service**: Manages WebRTC P2P video and audio streaming for telemedicine consultations.
-- **UI Dashboards Compose**: Implements Jetpack Compose screens for WhatsApp conversation lists, interactive chat, and video consultations.
+- **Core Build & Gradle**: Project build setup, settings, and main manifest definition.
+- **Local Storage & Domain**: Local Room database entities, DAOs, and network bridges for WhatsApp and financial calculations.
+- **UI Dashboards Compose**: Jetpack Compose screens for WhatsApp Chat, Video Consultation, and Financial Dashboard.
+- **App Entry & Navigation**: Main application entry point, theme setup, and Jetpack Navigation graph.
 
 ## Build Automático
 Este repositório inclui `.github/workflows/android-build.yml` para compilar `app-debug.apk` automaticamente no GitHub Actions.
