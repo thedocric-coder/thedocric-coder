@@ -2,13 +2,13 @@
 
 - **Package Android**: `com.platform.app425`
 - **Módulos**: 4
-- **Arquivos Mapeados**: 13
+- **Arquivos Mapeados**: 10
 
 ## Módulos Compartimentalizados
-- **Core Build and Configuration**: Gerenciar configurações globais, build scripts e manifest do projeto Android.
-- **Local Storage and Domain**: Persistência local utilizando Room Database para mensagens, consultas, cirurgias e prompts.
-- **Services and Integrations**: Serviços em background, WebRTC, Retrofit para Meta API e inference TFLite local.
-- **UI Dashboards Compose**: Interfaces em Jetpack Compose para chat WhatsApp, videoconsulta, finanças e IA.
+- **Core & Build Gradle**: Provides global Gradle configurations, settings, manifest and entry point for the application.
+- **Local Storage & Domain**: Handles local Room database, entities, and data synchronizations.
+- **UI Dashboards Compose**: Renders Jetpack Compose screens for chat, video call, financial surgery, and monthly schedules.
+- **App Entry & Navigation**: Wires up navigation and starts the application activity.
 
 ## Build Automático
 Este repositório inclui `.github/workflows/android-build.yml` para compilar `app-debug.apk` automaticamente no GitHub Actions.

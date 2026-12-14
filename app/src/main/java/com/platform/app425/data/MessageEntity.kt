@@ -7,7 +7,10 @@ import androidx.room.PrimaryKey
 data class MessageEntity(
     @PrimaryKey(autoGenerate = true)
     val id: Long = 0L,
-    val sender: String,
-    val text: String,
-    val timestamp: Long = System.currentTimeMillis()
+    val conversationId: String,
+    val senderName: String,
+    val content: String,
+    val timestamp: Long = System.currentTimeMillis(),
+    val isFromMe: Boolean,
+    val messageType: String = "TEXT" // TEXT, AUDIO, IMAGE, SURGERY_QUOTE
 )

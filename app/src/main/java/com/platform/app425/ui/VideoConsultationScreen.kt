@@ -1,267 +1,233 @@
 package com.platform.app425.ui
 
-import android.Manifest
-import android.content.pm.PackageManager
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.CallEnd
-import androidx.compose.material.icons.filled.Mic
-import androidx.compose.material.icons.filled.MicOff
-import androidx.compose.material.icons.filled.Videocam
-import androidx.compose.material.icons.filled.VideocamOff
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
+import androidx.compose.material.icons.filled.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.ContextCompat
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.viewinterop.AndroidView
-import com.platform.app425.service.AndroidWebRtcService
-import org.webrtc.SurfaceViewRenderer
+import androidx.compose.ui.unit.sp
+import kotlinx.coroutines.delay
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun VideoConsultationScreen(
-    onEndCall: () -> Unit,
-    modifier: Modifier = Modifier
+    onNavigateBack: () -> Unit
 ) {
-    val context = LocalContext.current
-    var hasCameraPermission by remember {
-        mutableStateOf(
-            ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED &&
-            ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED
-        )
+    var isMuted by remember { mutableStateOf(false) }
+    var isVideoOff by remember { mutableStateOf(false) }
+    var isSpeakerOn by remember { mutableStateOf(true) }
+    var callDurationSeconds by remember { mutableIntStateOf(0) }
+    var showControls by remember { mutableStateOf(true) }
+
+    // Timer corrotina para simular duração da chamada WebRTC
+    LaunchedEffect(Unit) {
+        while (true) {
+            delay(1000L)
+            callDurationSeconds++
+        }
     }
 
-    val permissionLauncher = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.RequestMultiplePermissions()
-    ) { permissions ->
-        hasCameraPermission = permissions[Manifest.permission.CAMERA] == true &&
-                permissions[Manifest.permission.RECORD_AUDIO] == true
-    }
+    val minutes = callDurationSeconds / 60
+    val seconds = callDurationSeconds % 60
+    val timeFormatted = String.format("%02d:%02d", minutes, seconds)
 
-    androidx.compose.runtime.LaunchedEffect(key1 = true) {
-        if (!hasCameraPermission) {
-            permissionLauncher.launch(
-                arrayOf(
-                    Manifest.permission.CAMERA,
-                    Manifest.permission.RECORD_AUDIO
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = {
+                    Column {
+                        Text(
+                            text = "Telemedicina - Dr. Roberto",
+                            style = MaterialTheme.STRING_TITLE_MEDIUM_BOLD ?: MaterialTheme.typography.titleMedium,
+                            color = Color.White
+                        )
+                        Text(
+                            text = "Conexão Segura WebRTC • $timeFormatted",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = Color.Green
+                        )
+                    }
+                },
+                navigationIcon = {
+                    IconButton(onClick = onNavigateBack) {
+                        Icon(
+                            imageVector = Icons.Default.ArrowBack,
+                            contentDescription = "Voltar",
+                            tint = Color.White
+                        )
+                    }
+                },
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = Color.Black.copy(alpha = 0.6f)
                 )
             )
-        }
-    }
-
-    val webRtcService = remember { AndroidWebRtcService.getInstance(context) }
-    var isMuted by remember { mutableStateOf(false) }
-    var isCameraOff by remember { mutableStateOf(false) }
-
-    DisposableEffect(Unit) {
-        webRtcService.startCall()
-        onDispose {
-            webRtcService.endCall()
-        }
-    }
-
-    Surface(
-        modifier = modifier.fillMaxSize(),
-        color = MaterialTheme.colorScheme.background
-    ) {
-        if (!hasCameraPermission) {
+        },
+        containerColor = Color.Black
+    ) { innerPadding ->
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(innerPadding)
+        ) {
+            // Fundo simulando o vídeo remoto (tela cheia)
             Box(
-                modifier = Modifier.fillMaxSize(),
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(Color.DarkGray),
                 contentAlignment = Alignment.Center
             ) {
-                Text(
-                    text = "Camera and Audio permissions are required for consultation",
-                    color = MaterialTheme.colorScheme.onBackground
-                )
+                if (isVideoOff) {
+                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        Box(
+                            modifier = Modifier
+                                .size(96.dp)
+                                .clip(CircleShape)
+                                .background(MaterialTheme.colorScheme.primaryContainer),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.Person,
+                                contentDescription = "Sem vídeo",
+                                modifier = Modifier.size(48.dp),
+                                tint = MaterialTheme.colorScheme.onPrimaryContainer
+                            )
+                        }
+                        Spacer(modifier = Modifier.height(16.dp))
+                        Text(
+                            text = "Vídeo do Paciente Desativado",
+                            color = Color.White,
+                            style = MaterialTheme.typography.bodyLarge
+                        )
+                    }
+                } else {
+                    // Simulação visual de transmissão remota de vídeo
+                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        Icon(
+                            imageVector = Icons.Default.Videocam,
+                            contentDescription = "Remoto",
+                            modifier = Modifier.size(64.dp),
+                            tint = Color.LightGray.copy(alpha = 0.5f)
+                        )
+                        Spacer(modifier = Modifier.height(8.dp))
+                        Text(
+                            text = "Transmissão HD em Andamento",
+                            color = Color.LightGray,
+                            style = MaterialTheme.typography.bodyMedium
+                        )
+                    }
+                }
             }
-        } else {
-            Box(modifier = Modifier.fillMaxSize()) {
-                // Remote Video Surface (Background Fullscreen)
-                VideoSurfaceRenderer(
-                    modifier = Modifier.fillMaxSize(),
-                    isLocal = false,
-                    webRtcService = webRtcService
-                )
 
-                // Local Video Surface (Floating PIP)
-                Box(
-                    modifier = Modifier
-                        .align(Alignment.TopEnd)
-                        .padding(16.dp)
-                        .size(120.dp, 160.dp)
-                        .clip(MaterialTheme.shape.medium)
-                        .background(Color.DarkGray)
-                ) {
-                    VideoSurfaceRenderer(
-                        modifier = Modifier.fillMaxSize(),
-                        isLocal = true,
-                        webRtcService = webRtcService
+            // Janela flutuante do vídeo local (câmera frontal simulada)
+            Box(
+                modifier = Modifier
+                    .align(Alignment.TopEnd)
+                    .padding(16.dp)
+                    .size(110.dp, 160.dp)
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(Color.Gray),
+                contentAlignment = Alignment.Center
+            ) {
+                if (isMuted) {
+                    Icon(
+                        imageVector = Icons.Default.MicOff,
+                        contentDescription = "Mudo",
+                        tint = Color.White
+                    )
+                } else {
+                    Text(
+                        text = "Você (Local)",
+                        color = Color.White,
+                        style = MaterialTheme.typography.labelSmall
                     )
                 }
+            }
 
-                // Call Controls Bottom Bar
-                Box(
-                    modifier = Modifier
-                        .align(Alignment.BottomCenter)
-                        .fillMaxWidth()
-                        .background(Color.Black.copy(alpha = 0.5f))
-                        .padding(24.dp),
-                    contentAlignment = Alignment.Center
+            // Painel inferior de controles WebRTC
+            Box(
+                modifier = Modifier
+                    .align(Alignment.BottomCenter)
+                    .fillMaxWidth()
+                    .background(Color.Black.copy(alpha = 0.7f))
+                    .padding(24.dp)
+            ) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceEvenly,
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically
+                    // Botão Mudo/Desmudo
+                    IconButton(
+                        onClick = { isMuted = !isMuted },
+                        modifier = Modifier
+                            .size(56.dp)
+                            .clip(CircleShape)
+                            .background(if (isMuted) Color.Red else Color.DarkGray)
                     ) {
-                        MuteAudioButton(
-                            isMuted = isMuted,
-                            onToggle = {
-                                isMuted = !isMuted
-                                webRtcService.toggleAudio(isMuted)
-                            }
+
+                        Icon(
+                            imageVector = if (isMuted) Icons.Default.MicOff else Icons.Default.Mic,
+                            contentDescription = "Microfone",
+                            tint = Color.White
                         )
+                    }
 
-                        Spacer(modifier = Modifier.size(24.dp))
-
-                        ToggleCameraButton(
-                            isCameraOff = isCameraOff,
-                            onToggle = {
-                                isCameraOff = !isCameraOff
-                                webRtcService.toggleCamera(isCameraOff)
-                            }
+                    // Botão Vídeo On/Off
+                    IconButton(
+                        onClick = { isVideoOff = !isVideoOff },
+                        modifier = Modifier
+                            .size(56.dp)
+                            .clip(CircleShape)
+                            .background(if (isVideoOff) Color.Red else Color.DarkGray)
+                    ) {
+                        Icon(
+                            imageVector = if (isVideoOff) Icons.Default.VideocamOff else Icons.Default.Videocam,
+                            contentDescription = "Câmera",
+                            tint = Color.White
                         )
+                    }
 
-                        Spacer(modifier = Modifier.size(24.dp))
+                    // Botão Alto-falante
+                    IconButton(
+                        onClick = { isSpeakerOn = !isSpeakerOn },
+                        modifier = Modifier
+                            .size(56.dp)
+                            .clip(CircleShape)
+                            .background(Color.DarkGray)
+                    ) {
+                        Icon(
+                            imageVector = if (isSpeakerOn) Icons.Default.VolumeUp else Icons.Default.PhoneInTalk,
+                            contentDescription = "Áudio",
+                            tint = Color.White
+                        )
+                    }
 
-                        EndCallButton(
-                            onEndCall = {
-                                webRtcService.endCall()
-                                onEndCall()
-                            }
+                    // Botão Encerrar Chamada
+                    IconButton(
+                        onClick = onNavigateBack,
+                        modifier = Modifier
+                            .size(56.dp)
+                            .clip(CircleShape)
+                            .background(Color.Red)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.CallEnd,
+                            contentDescription = "Desligar",
+                            tint = Color.White
                         )
                     }
                 }
             }
         }
-    }
-}
-
-@Composable
-fun VideoSurfaceRenderer(
-    modifier: Modifier = Modifier,
-    isLocal: Boolean,
-    webRtcService: AndroidWebRtcService
-) {
-    val context = LocalContext.current
-    val surfaceViewRenderer = remember {
-        SurfaceViewRenderer(context).apply {
-            if (isLocal) {
-                webRtcService.initLocalRenderer(this)
-            } else {
-                webRtcService.initRemoteRenderer(this)
-            }
-        }
-    }
-
-    DisposableEffect(Unit) {
-        onDispose {
-            surfaceViewRenderer.release()
-        }
-    }
-
-    AndroidView(
-        modifier = modifier,
-        factory = { surfaceViewRenderer }
-    )
-}
-
-@Composable
-fun MuteAudioButton(
-    isMuted: Boolean,
-    onToggle: () -> Unit
-) {
-    IconButton(
-        onClick = onToggle,
-        modifier = Modifier
-            .size(56.dp)
-            .background(
-                color = if (isMuted) Color.Red else Color.White.copy(alpha = 0.2f),
-                shape = CircleShape
-            )
-    ) {
-        Icon(
-            imageVector = if (isMuted) Icons.Default.MicOff else Icons.Default.Mic,
-            contentDescription = "Mute Audio",
-            tint = Color.White
-        )
-    }
-}
-
-@Composable
-fun ToggleCameraButton(
-    isCameraOff: Boolean,
-    onToggle: () -> Unit
-) {
-    IconButton(
-        onClick = onToggle,
-        modifier = Modifier
-            .size(56.dp)
-            .background(
-                color = if (isCameraOff) Color.Red else Color.White.copy(alpha = 0.2f),
-                shape = CircleShape
-            )
-    ) {
-        Icon(
-            imageVector = if (isCameraOff) Icons.Default.VideocamOff else Icons.Default.Videocam,
-            contentDescription = "Toggle Camera",
-            tint = Color.White
-        )
-    }
-}
-
-@Composable
-fun EndCallButton(
-    onEndCall: () -> Unit
-) {
-    IconButton(
-        onClick = onEndCall,
-        modifier = Modifier
-            .size(56.dp)
-            .background(
-                color = Color.Red,
-                shape = CircleShape
-            )
-    ) {
-        Icon(
-            imageVector = Icons.Default.CallEnd,
-            contentDescription = "End Call",
-            tint = Color.White
-        )
     }
 }

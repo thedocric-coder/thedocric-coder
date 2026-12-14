@@ -1,13 +1,20 @@
 <resources>
     <string name="app_name">NexusWhatsAppAgent</string>
-    <string name="nav_chat">Chat</string>
-    <string name="nav_video">Video Call</string>
-    <string name="nav_finance">Finance</string>
+    <string name="nav_chat">Chat Dashboard</string>
+    <string name="nav_video">Video Consultation</string>
+    <string name="nav_finance">Surgery &amp; Finance</string>
     <string name="hint_type_message">Type a message...</string>
-    <string name="btn_send">Send</string>
-    <string name="btn_connect">Connect</string>
-    <string name="btn_disconnect">Disconnect</string>
-    <string name="title_surgery_finance">Surgery Finance Management</string>
-    <string name="label_revenue">Total Revenue</string>
-    <string name="label_expenses">Total Expenses</string>
+    <string name="send">Send</string>
+    <string name="incoming_simulated_message">Hello, I would like to inquire about the surgery costs and recovery time.</string>
+    <string name="video_title">Tele-Health Consultation</string>
+    <string name="video_status_active">Connected with Dr. Smith</string>
+    <string name="mute">Mute</string>
+    <string name="end_call">End Call</string>
+    <string name="video_feed_placeholder">Secure Video Stream Active</string>
+    <string name="finance_title">Surgery Financial Estimator</string>
+    <string name="surgery_type">Orthopedic Joint Reconstruction</string>
+    <string name="estimated_cost">$14,500.00</string>
+    <string name="insurance_coverage">Covered: $11,200.00 (75%)</string>
+    <string name="patient_out_of_pocket">Out of Pocket: $3,300.00</string>
+    <string name="generate_invoice">Generate Invoice PDF</string>
 </resources>

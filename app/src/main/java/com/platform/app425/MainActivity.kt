@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Call
+import androidx.compose.material.icons.filled.Chat
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
@@ -18,33 +19,39 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavGraph.Companion.findStartDestination
+import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.platform.app425.ui.ChatDashboardScreen
-import com.platform.app425.ui.SurgeryFinanceScreen
-import com.platform.app425.ui.VideoCallScreen
+import com.platform.app425.ui.SurgeryFinancialScreen
+import com.platform.app425.ui.VideoConsultationScreen
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
             Surface(modifier = Modifier.fillMaxSize()) {
-                MainAppContainer()
+                NexusMainApp()
             }
         }
     }
 }
 
+sealed class Screen(val route: String, val title: String, val icon: androidx.compose.ui.graphics.vector.ImageVector) {
+    object Chat : Screen("chat", "WhatsApp", Icons.Default.Chat)
+    object Video : Screen("video", "Teleconsulta", Icons.Default.Call)
+    object Financial : Screen("financial", "Cirurgia", Icons.Default.Home)
+}
+
 @Composable
-fun MainAppContainer() {
+fun NexusMainApp() {
     val navController = rememberNavController()
-    
     val items = listOf(
-        NavigationItem("chat", "Chat & IA", Icons.Default.Home),
-        NavigationItem("finance", "Finanças", Icons.Default.Home),
-        NavigationItem("call", "WebRTC", Icons.Default.Call)
+        Screen.Chat,
+        Screen.Video,
+        Screen.Financial
     )
 
     Scaffold(
@@ -53,14 +60,14 @@ fun MainAppContainer() {
                 val navBackStackEntry by navController.currentBackStackEntryAsState()
                 val currentRoute = navBackStackEntry?.destination?.route
 
-                items.forEach { item ->
+                items.forEach { screen ->
                     NavigationBarItem(
-                        icon = { Icon(item.icon, contentDescription = item.title) },
-                        label = { Text(item.title) },
-                        selected = currentRoute == item.route,
+                        icon = { Icon(screen.icon, contentDescription = screen.title) },
+                        label = { Text(screen.title) },
+                        selected = currentRoute == screen.route,
                         onClick = {
-                            if (currentRoute != item.route) {
-                                navController.navigate(item.route) {
+                            if (currentRoute != screen.route) {
+                                navController.navigate(screen.route) {
                                     popUpTo(navController.graph.findStartDestination().id) {
                                         saveState = true
                                     }
@@ -76,24 +83,18 @@ fun MainAppContainer() {
     ) { innerPadding ->
         NavHost(
             navController = navController,
-            startDestination = "chat",
+            startDestination = Screen.Chat.route,
             modifier = Modifier.padding(innerPadding)
         ) {
-            composable("chat") {
+            composable(Screen.Chat.route) {
                 ChatDashboardScreen()
             }
-            composable("finance") {
-                SurgeryFinanceScreen()
+            composable(Screen.Video.route) {
+                VideoConsultationScreen()
             }
-            composable("call") {
-                VideoCallScreen()
+            composable(Screen.Financial.route) {
+                SurgeryFinancialScreen()
             }
         }
     }
 }
-
-data class NavigationItem(
-    val route: String,
-    val title: String,
-    val icon: androidx.compose.ui.graphics.vector.ImageVector
-)

@@ -1,127 +1,100 @@
 {
   "projectName": "NexusWhatsAppAgent",
   "packageName": "com.platform.app425",
-  "generatedAtEpochMs": 1797257889140,
+  "generatedAtEpochMs": 1797274089547,
   "totalModules": 4,
-  "totalFiles": 13,
+  "totalFiles": 10,
   "zeroBackendPolicy": true,
   "treeAndPrompts": [
     {
       "index": 1,
-      "module": "Core Build and Configuration",
+      "module": "Core & Build Gradle",
       "fileName": "settings.gradle.kts",
       "targetPath": "settings.gradle.kts",
       "status": "SAVED",
       "byteSize": 541,
-      "prompt": "Gere o arquivo settings.gradle.kts incluindo os repositórios necessários e os módulos da aplicação."
+      "prompt": "Create the root settings.gradle.kts including repositories and module inclusions."
     },
     {
       "index": 2,
-      "module": "Core Build and Configuration",
+      "module": "Core & Build Gradle",
       "fileName": "build.gradle.kts",
       "targetPath": "build.gradle.kts",
       "status": "SAVED",
-      "byteSize": 217,
-      "prompt": "Gere o build.gradle.kts root com as versões dos plugins para Compose, Kotlin e Android."
+      "byteSize": 215,
+      "prompt": "Create the root build.gradle.kts defining buildscript and dependencies plugins."
     },
     {
       "index": 3,
-      "module": "Core Build and Configuration",
+      "module": "Core & Build Gradle",
       "fileName": "AndroidManifest.xml",
       "targetPath": "app\/src\/main\/AndroidManifest.xml",
       "status": "SAVED",
-      "byteSize": 1176,
-      "prompt": "Gere o AndroidManifest.xml declarando permissões de Internet, Câmera, Gravação de Áudio e a MainActivity."
+      "byteSize": 1115,
+      "prompt": "Create app\/src\/main\/AndroidManifest.xml with INTERNET permissions and application declaration."
     },
     {
       "index": 4,
-      "module": "Core Build and Configuration",
+      "module": "Core & Build Gradle",
       "fileName": "strings.xml",
       "targetPath": "app\/src\/main\/res\/values\/strings.xml",
       "status": "SAVED",
-      "byteSize": 618,
-      "prompt": "Gere o arquivo strings.xml com os títulos e labels do aplicativo NexusWhatsAppAgent."
+      "byteSize": 1193,
+      "prompt": "Create strings.xml containing standard application strings."
     },
     {
       "index": 5,
-      "module": "Local Storage and Domain",
+      "module": "Local Storage & Domain",
       "fileName": "MessageEntity.kt",
       "targetPath": "app\/src\/main\/java\/com\/platform\/app425\/data\/MessageEntity.kt",
       "status": "SAVED",
-      "byteSize": 313,
-      "prompt": "Gere a entidade Room para mensagens do WhatsApp com id, sender, text e timestamp."
+      "byteSize": 454,
+      "prompt": "Create Room entity for messages and conversations."
     },
     {
       "index": 6,
-      "module": "Local Storage and Domain",
+      "module": "Local Storage & Domain",
       "fileName": "AppDatabase.kt",
       "targetPath": "app\/src\/main\/java\/com\/platform\/app425\/data\/AppDatabase.kt",
       "status": "SAVED",
       "byteSize": 837,
-      "prompt": "Gere a classe abstrata AppDatabase do Room integrando as entidades locais."
+      "prompt": "Create Room Database abstract class for local storage."
     },
     {
       "index": 7,
-      "module": "Services and Integrations",
-      "fileName": "MetaApiService.kt",
-      "targetPath": "app\/src\/main\/java\/com\/platform\/app425\/services\/MetaApiService.kt",
-      "status": "SAVED",
-      "byteSize": 521,
-      "prompt": "Gere a interface Retrofit para comunicação com a Meta Graph API do WhatsApp."
-    },
-    {
-      "index": 8,
-      "module": "Services and Integrations",
-      "fileName": "WebRtcManager.kt",
-      "targetPath": "app\/src\/main\/java\/com\/platform\/app425\/services\/WebRtcManager.kt",
-      "status": "SAVED",
-      "byteSize": 1844,
-      "prompt": "Gere o gerenciador WebRTC para chamadas de vídeo P2P locais em Android."
-    },
-    {
-      "index": 9,
-      "module": "Services and Integrations",
-      "fileName": "TfliteInferenceEngine.kt",
-      "targetPath": "app\/src\/main\/java\/com\/platform\/app425\/services\/TfliteInferenceEngine.kt",
-      "status": "SAVED",
-      "byteSize": 2560,
-      "prompt": "Gere o motor de inferência local utilizando TFLite para respostas automáticas."
-    },
-    {
-      "index": 10,
-      "module": "UI Dashboards Compose",
-      "fileName": "MainActivity.kt",
-      "targetPath": "app\/src\/main\/java\/com\/platform\/app425\/MainActivity.kt",
-      "status": "SAVED",
-      "byteSize": 3532,
-      "prompt": "Gere a MainActivity configurando o Compose e a navegação principal entre os dashboards."
-    },
-    {
-      "index": 11,
       "module": "UI Dashboards Compose",
       "fileName": "ChatDashboardScreen.kt",
       "targetPath": "app\/src\/main\/java\/com\/platform\/app425\/ui\/ChatDashboardScreen.kt",
-      "status": "ERROR",
-      "byteSize": 0,
-      "prompt": "Gere a tela Jetpack Compose para a Lista de Conversas WhatsApp e chat interativo com PatientCard e MessageBubble."
+      "status": "SAVED",
+      "byteSize": 10282,
+      "prompt": "Create Jetpack Compose screen for WhatsApp-like messaging and conversation lists."
     },
     {
-      "index": 12,
+      "index": 8,
       "module": "UI Dashboards Compose",
-      "fileName": "VideoCallScreen.kt",
-      "targetPath": "app\/src\/main\/java\/com\/platform\/app425\/ui\/VideoCallScreen.kt",
-      "status": "ERROR",
-      "byteSize": 0,
-      "prompt": "Gere a tela Jetpack Compose para a Videoconsulta Médica com VideoSurfaceRenderer e controles de áudio\/vídeo."
+      "fileName": "VideoConsultationScreen.kt",
+      "targetPath": "app\/src\/main\/java\/com\/platform\/app425\/ui\/VideoConsultationScreen.kt",
+      "status": "SAVED",
+      "byteSize": 9316,
+      "prompt": "Create Jetpack Compose screen for WebRTC video consultations."
     },
     {
-      "index": 13,
+      "index": 9,
       "module": "UI Dashboards Compose",
-      "fileName": "SurgeryFinanceScreen.kt",
-      "targetPath": "app\/src\/main\/java\/com\/platform\/app425\/ui\/SurgeryFinanceScreen.kt",
-      "status": "ERROR",
-      "byteSize": 0,
-      "prompt": "Gere a tela Jetpack Compose para o Dashboard Financeiro de Cirurgias e Calculadora de Pacote Cirúrgico."
+      "fileName": "SurgeryFinancialScreen.kt",
+      "targetPath": "app\/src\/main\/java\/com\/platform\/app425\/ui\/SurgeryFinancialScreen.kt",
+      "status": "SAVED",
+      "byteSize": 9788,
+      "prompt": "Create Jetpack Compose dashboard for surgery costs and financial control."
+    },
+    {
+      "index": 10,
+      "module": "App Entry & Navigation",
+      "fileName": "MainActivity.kt",
+      "targetPath": "app\/src\/main\/java\/com\/platform\/app425\/MainActivity.kt",
+      "status": "SAVED",
+      "byteSize": 3765,
+      "prompt": "Create MainActivity hosting Jetpack Navigation and starting the app."
     }
   ]
 }
